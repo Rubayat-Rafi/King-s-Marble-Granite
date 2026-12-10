@@ -78,6 +78,10 @@ export default function Hero() {
               preload="auto"
               poster={activeStone.image}
               onEnded={() => handleVideoEnded(index)}
+              onLoadedMetadata={(e) => {
+                e.currentTarget.muted = true;
+                e.currentTarget.volume = 0;
+              }}
               onVolumeChange={(e) => {
                 e.currentTarget.muted = true;
                 e.currentTarget.volume = 0;

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStoneTheme } from '../context/StoneThemeContext';
@@ -100,12 +100,25 @@ const SUPERDOME_EXHIBITION_MEDIA = [
   }
 ];
 
-// Silent video recordings from international stone quarry expeditions
-// TODO: Replace/add the shared video file in public/ once uploaded
+// Silent video showcase & international stone quarry archive
 const WORLDWIDE_VIDEO_REELS = [
   {
-    id: 'reel-1',
+    id: 'reel-featured',
     reelNumber: '01',
+    title: "King's Marble & Granite · Worldwide Sourcing",
+    duration: '1:42',
+    location: 'Worldwide Quarries & Harvey, LA',
+    category: 'Featured Showcase',
+    tag: 'Featured Reel',
+    portrait: true,
+    allowSound: true,
+    description: "Featured showcase of King's Marble & Granite — direct worldwide quarry sourcing, backlit onyx, marble, granite, and custom architectural stonework.",
+    mp4: '/videos/worldwide-showcase.mp4',
+    poster: '/King’s Social Media/atelier-kings-harvey-yard-sign-02.webp'
+  },
+  {
+    id: 'reel-1',
+    reelNumber: '02',
     title: 'Quarry Basin & Stone Block Reserve',
     duration: '1:11',
     location: 'International Open-Pit Quarry Basin',
@@ -118,7 +131,7 @@ const WORLDWIDE_VIDEO_REELS = [
   },
   {
     id: 'reel-2',
-    reelNumber: '02',
+    reelNumber: '03',
     title: 'Mountain Quarry Amphitheater',
     duration: '0:33',
     location: 'International Mountain Quarry',
@@ -131,7 +144,7 @@ const WORLDWIDE_VIDEO_REELS = [
   },
   {
     id: 'reel-3',
-    reelNumber: '03',
+    reelNumber: '04',
     title: 'At the Mountain Quarry Summit',
     duration: '0:05',
     location: 'International Quarry Summit',
@@ -144,7 +157,7 @@ const WORLDWIDE_VIDEO_REELS = [
   },
   {
     id: 'reel-4',
-    reelNumber: '04',
+    reelNumber: '05',
     title: 'Walking the Quarry Floor',
     duration: '2:35',
     location: 'Active Quarry Floor',
@@ -162,17 +175,55 @@ export default function BrazilProvenance() {
   const { openQuoteModal } = useQuoteModal();
   const [selectedImage, setSelectedImage] = useState(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef(null);
 
-  // Silent Quarry Cinema Archive state
+  // Quarry Cinema Archive state
   const [activeReelIndex, setActiveReelIndex] = useState(0);
+  const [videoViewMode, setVideoViewMode] = useState('grid');
+  const [lightboxVideoIndex, setLightboxVideoIndex] = useState(null);
   const cinemaVideoRef = useRef(null);
+  const activeReel = WORLDWIDE_VIDEO_REELS[activeReelIndex];
+  const lightboxReel = lightboxVideoIndex !== null ? WORLDWIDE_VIDEO_REELS[lightboxVideoIndex] : null;
+
+  useEffect(() => {
+    if (lightboxVideoIndex === null) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setLightboxVideoIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxVideoIndex((prev) => (prev + 1) % WORLDWIDE_VIDEO_REELS.length);
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxVideoIndex((prev) => (prev - 1 + WORLDWIDE_VIDEO_REELS.length) % WORLDWIDE_VIDEO_REELS.length);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxVideoIndex]);
+
+  const pauseInlineVideos = () => {
+    if (videoRef.current && !videoRef.current.paused) {
+      videoRef.current.pause();
+      setVideoPlaying(false);
+    }
+    if (cinemaVideoRef.current && !cinemaVideoRef.current.paused) {
+      cinemaVideoRef.current.pause();
+    }
+  };
+
+  const openVideoLightbox = (index) => {
+    pauseInlineVideos();
+    setActiveReelIndex(index);
+    setLightboxVideoIndex(index);
+  };
 
   const handleSelectReel = (index) => {
+    pauseInlineVideos();
     setActiveReelIndex(index);
+    const nextReel = WORLDWIDE_VIDEO_REELS[index];
     if (cinemaVideoRef.current) {
-      cinemaVideoRef.current.muted = true;
-      cinemaVideoRef.current.volume = 0;
+      cinemaVideoRef.current.muted = !nextReel.allowSound;
+      cinemaVideoRef.current.volume = nextReel.allowSound ? 1 : 0;
       cinemaVideoRef.current.load();
       cinemaVideoRef.current
         .play()
@@ -184,8 +235,8 @@ export default function BrazilProvenance() {
 
   const toggleVideo = () => {
     if (!videoRef.current) return;
-    videoRef.current.muted = true;
-    videoRef.current.volume = 0;
+    videoRef.current.muted = isMuted;
+    videoRef.current.volume = isMuted ? 0 : 1;
     if (videoRef.current.paused) {
       videoRef.current
         .play()
@@ -195,6 +246,15 @@ export default function BrazilProvenance() {
       videoRef.current.pause();
       setVideoPlaying(false);
     }
+  };
+
+  const toggleMute = (e) => {
+    e.stopPropagation();
+    if (!videoRef.current) return;
+    const nextMuted = !videoRef.current.muted;
+    videoRef.current.muted = nextMuted;
+    videoRef.current.volume = nextMuted ? 0 : 1;
+    setIsMuted(nextMuted);
   };
 
   return (
@@ -241,6 +301,12 @@ export default function BrazilProvenance() {
                   className="inline-flex items-center gap-2 bg-[var(--accent)] text-black text-xs uppercase tracking-[0.16em] font-medium px-6 py-3.5 hover:bg-white transition-colors duration-300 shadow-lg shadow-[var(--accent)]/10"
                 >
                   Read Our Sourcing Story ↓
+                </a>
+                <a
+                  href="#video-archive"
+                  className="inline-flex items-center gap-2 border border-[var(--accent)]/60 bg-[var(--accent)]/10 text-[var(--accent)] text-xs uppercase tracking-[0.16em] font-medium px-6 py-3.5 hover:bg-[var(--accent)] hover:text-black transition-colors duration-300 backdrop-blur-sm"
+                >
+                  Watch All {WORLDWIDE_VIDEO_REELS.length} Videos ↓
                 </a>
                 <Link
                   to="/contact"
@@ -340,33 +406,24 @@ export default function BrazilProvenance() {
               transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5 space-y-6"
             >
-              {/* Silent Video Reel Component — TODO: Replace with new shared video file once added to public/ */}
+              {/* Featured Showcase Video (With Sound) */}
               <div
                 onClick={toggleVideo}
-                className="relative bg-[#0E0E10] border border-[var(--line)] overflow-hidden shadow-2xl group cursor-pointer"
+                className="relative max-w-[380px] mx-auto bg-[#0E0E10] border border-[var(--line)] overflow-hidden shadow-2xl group cursor-pointer"
               >
-                <div className="aspect-[4/5] relative overflow-hidden bg-black">
+                <div className="aspect-[9/16] relative overflow-hidden bg-black">
                   <video
                     ref={videoRef}
-                    poster="/brazil/quarry-reel-4-thumb.webp"
+                    poster="/King’s Social Media/atelier-kings-harvey-yard-sign-02.webp"
                     loop
-                    muted
+                    muted={isMuted}
                     playsInline
                     preload="metadata"
-                    onPlay={(e) => {
-                      e.currentTarget.muted = true;
-                      e.currentTarget.volume = 0;
-                      setVideoPlaying(true);
-                    }}
+                    onPlay={() => setVideoPlaying(true)}
                     onPause={() => setVideoPlaying(false)}
-                    onVolumeChange={(e) => {
-                      e.currentTarget.muted = true;
-                      e.currentTarget.volume = 0;
-                    }}
                     className="w-full h-full object-cover brightness-95 contrast-105"
                   >
-                    <source src="/brazil/quarry-reel-4.webm" type="video/webm" />
-                    <source src="/brazil/quarry-reel-4.mp4" type="video/mp4" />
+                    <source src="/videos/worldwide-showcase.mp4" type="video/mp4" />
                     Your browser does not support HTML5 video.
                   </video>
 
@@ -388,6 +445,25 @@ export default function BrazilProvenance() {
                       </svg>
                     )}
                   </div>
+
+                  {/* Audio Mute / Unmute Toggle Button */}
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
+                    className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[var(--accent)] hover:text-black transition-colors cursor-pointer"
+                  >
+                    {isMuted ? (
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                      </svg>
+                    ) : (
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                      </svg>
+                    )}
+                  </button>
                 </div>
               </div>
 
@@ -592,171 +668,487 @@ export default function BrazilProvenance() {
         )}
       </AnimatePresence>
 
-      {/* ── 6. SILENT QUARRY VIDEO ARCHIVE ── */}
-      <section className="py-20 sm:py-28 border-b border-[var(--line)] bg-[#0A0A0C] text-white">
+      {/* ── 6. WORLDWIDE STONE VIDEO ARCHIVE ── */}
+      <section id="video-archive" className="py-20 sm:py-28 border-b border-[var(--line)] bg-[#0A0A0C] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
-          <div className="max-w-3xl mb-12 space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[var(--accent)] font-medium">
-              <span>Worldwide Quarry Video Archive · 4 Videos</span>
-              <span className="w-8 h-px bg-[var(--accent)]" />
+          {/* Section Header & View Mode Switcher */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 text-left">
+            <div className="max-w-2xl space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[var(--accent)] font-medium">
+                <span>Worldwide Stone Video Archive · {WORLDWIDE_VIDEO_REELS.length} Videos</span>
+                <span className="w-8 h-px bg-[var(--accent)]" />
+              </div>
+              <h2 className="font-display text-3xl sm:text-5xl font-light text-white leading-tight">
+                Inside our worldwide stone showcase.
+              </h2>
+              <p className="text-sm sm:text-base text-[#DDD8CF] font-light leading-relaxed">
+                Browse all {WORLDWIDE_VIDEO_REELS.length} videos below in gallery view or switch to Theater View to play alongside the playlist.
+              </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-light text-white leading-tight">
-              Inside our worldwide quarry visits.
-            </h2>
-            <p className="text-sm sm:text-base text-[#DDD8CF] font-light leading-relaxed">
-              Silent behind-the-scenes video highlights from Hussein &amp; Musa&apos;s international sourcing visits. Select any video below to watch.
-            </p>
+
+            {/* Proper View Switcher: All Videos Grid vs Theater View */}
+            <div className="inline-flex items-center border border-white/15 bg-[#111115] p-1 self-start lg:self-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  pauseInlineVideos();
+                  setVideoViewMode('grid');
+                }}
+                className={`inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium transition-colors cursor-pointer ${
+                  videoViewMode === 'grid'
+                    ? 'bg-[var(--accent)] text-black font-semibold'
+                    : 'text-white/75 hover:text-white'
+                }`}
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                </svg>
+                <span>All Videos ({WORLDWIDE_VIDEO_REELS.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  pauseInlineVideos();
+                  setVideoViewMode('theater');
+                }}
+                className={`inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium transition-colors cursor-pointer ${
+                  videoViewMode === 'theater'
+                    ? 'bg-[var(--accent)] text-black font-semibold'
+                    : 'text-white/75 hover:text-white'
+                }`}
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                  <rect x="2" y="4" width="14" height="16" />
+                  <line x1="19" y1="6" x2="22" y2="6" />
+                  <line x1="19" y1="12" x2="22" y2="12" />
+                  <line x1="19" y1="18" x2="22" y2="18" />
+                </svg>
+                <span>Theater View</span>
+              </button>
+            </div>
           </div>
 
-          {/* Master Cinema Theater Stage */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Master Cinema Player (8 cols) */}
-            <div className="lg:col-span-8 bg-[#0E0E11] border border-white/10 overflow-hidden shadow-2xl flex flex-col">
-              <div className="relative aspect-video bg-black overflow-hidden group">
-                <video
-                  ref={cinemaVideoRef}
-                  key={WORLDWIDE_VIDEO_REELS[activeReelIndex].id}
-                  poster={WORLDWIDE_VIDEO_REELS[activeReelIndex].poster}
-                  controls
-                  muted
-                  playsInline
-                  preload="metadata"
-                  onPlay={(e) => {
-                    e.currentTarget.muted = true;
-                    e.currentTarget.volume = 0;
-                  }}
-                  onVolumeChange={(e) => {
-                    e.currentTarget.muted = true;
-                    e.currentTarget.volume = 0;
-                  }}
-                  className="w-full h-full object-cover"
+          {videoViewMode === 'grid' ? (
+            /* ── ALL VIDEOS GRID VIEW ── */
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {WORLDWIDE_VIDEO_REELS.map((reel, idx) => (
+                <motion.button
+                  key={reel.id}
+                  type="button"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.6, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => openVideoLightbox(idx)}
+                  className="group text-left bg-[#111115] border border-white/10 hover:border-[var(--accent)] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer shadow-xl"
                 >
-                  <source src={WORLDWIDE_VIDEO_REELS[activeReelIndex].webm} type="video/webm" />
-                  <source src={WORLDWIDE_VIDEO_REELS[activeReelIndex].mp4} type="video/mp4" />
-                  Your browser does not support HTML5 video playback.
-                </video>
+                  {/* Thumbnail Stage */}
+                  <div className="relative aspect-video w-full bg-black overflow-hidden">
+                    <img
+                      src={reel.poster}
+                      alt={reel.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
 
-                {/* Badges on video screen */}
-                <div className="absolute top-4 left-4 z-10 pointer-events-none flex items-center gap-2 bg-black/80 backdrop-blur-md px-3 py-1.5 border border-white/15 text-[11px] uppercase tracking-wider text-white">
-                  <span>Video {WORLDWIDE_VIDEO_REELS[activeReelIndex].reelNumber} of 04 · {WORLDWIDE_VIDEO_REELS[activeReelIndex].duration}</span>
-                </div>
+                    {/* Top Badges */}
+                    <div className="absolute top-3 left-3 flex items-center gap-2">
+                      <span className="bg-black/80 backdrop-blur-md px-2.5 py-1 border border-white/15 text-[10px] font-mono uppercase tracking-wider text-white">
+                        Video {reel.reelNumber}
+                      </span>
+                    </div>
+                    <div className="absolute top-3 right-3">
+                      <span
+                        className={`px-2.5 py-1 border text-[10px] font-mono uppercase tracking-wider backdrop-blur-md ${
+                          reel.allowSound
+                            ? 'bg-[var(--accent)]/20 border-[var(--accent)]/50 text-[var(--accent)]'
+                            : 'bg-black/80 border-white/15 text-white/75'
+                        }`}
+                      >
+                        {reel.allowSound ? 'Audio' : 'Silent'}
+                      </span>
+                    </div>
 
-                <div className="absolute top-4 right-4 z-10 pointer-events-none bg-black/80 backdrop-blur-md px-3 py-1.5 border border-white/15 text-[11px] uppercase tracking-wider text-[var(--accent)] font-mono">
-                  {WORLDWIDE_VIDEO_REELS[activeReelIndex].tag}
-                </div>
-              </div>
+                    {/* Centered Play Trigger */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="w-14 h-14 rounded-full bg-black/65 backdrop-blur-md border border-white/25 text-white flex items-center justify-center group-hover:bg-[var(--accent)] group-hover:text-black group-hover:border-[var(--accent)] group-hover:scale-110 transition-all duration-300 shadow-2xl">
+                        <svg className="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </div>
 
-              {/* Video metadata bar */}
-              <div className="p-6 text-left space-y-3 bg-[#111115]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs uppercase tracking-widest text-[var(--accent)] font-medium">
-                    📍 {WORLDWIDE_VIDEO_REELS[activeReelIndex].location}
-                  </span>
-                  <span className="text-[11px] font-mono text-white/50 bg-white/5 px-2.5 py-1 border border-white/10">
-                    Silent Quarry Visual
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl text-white font-light">
-                  {WORLDWIDE_VIDEO_REELS[activeReelIndex].title}
-                </h3>
-                <p className="text-sm text-[#DDD8CF] font-light leading-relaxed">
-                  {WORLDWIDE_VIDEO_REELS[activeReelIndex].description}
-                </p>
-              </div>
-            </div>
+                    {/* Duration Pill */}
+                    <span className="absolute bottom-3 right-3 bg-black/85 px-2 py-0.5 border border-white/15 text-[11px] font-mono text-white">
+                      {reel.duration}
+                    </span>
+                  </div>
 
-            {/* Playlist / Reel Selector (4 cols) */}
-            <div className="lg:col-span-4 space-y-3 text-left">
-              <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                <span className="text-xs uppercase tracking-[0.2em] text-white/70 font-medium">
-                  Quarry Video Archive
-                </span>
-                <span className="text-[11px] font-mono text-[var(--accent)]">
-                  4 Quarry Videos
-                </span>
-              </div>
+                  {/* Card Details */}
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-1.5">
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--accent)] font-medium block">
+                        📍 {reel.location}
+                      </span>
+                      <h3 className="font-display text-xl sm:text-2xl text-white font-light leading-snug group-hover:text-[var(--accent)] transition-colors">
+                        {reel.title}
+                      </h3>
+                      <p className="text-xs text-[#DDD8CF]/80 font-light leading-relaxed line-clamp-2">
+                        {reel.description}
+                      </p>
+                    </div>
 
-              <div className="space-y-2.5">
-                {WORLDWIDE_VIDEO_REELS.map((reel, idx) => {
-                  const isActive = idx === activeReelIndex;
-                  return (
-                    <button
-                      key={reel.id}
-                      type="button"
-                      onClick={() => handleSelectReel(idx)}
-                      className={`w-full text-left p-3.5 transition-all duration-300 flex items-center gap-3.5 border ${
-                        isActive
-                          ? 'bg-white/10 border-[var(--accent)] shadow-lg'
-                          : 'bg-[#111114] border-white/10 hover:border-white/30 hover:bg-white/5'
-                      }`}
-                    >
-                      {/* Thumbnail with duration badge */}
-                      <div className="relative w-24 h-16 shrink-0 bg-black overflow-hidden border border-white/10">
-                        <img
-                          src={reel.poster}
-                          alt={reel.title}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                        />
-                        <span className="absolute bottom-1 right-1 bg-black/85 text-[10px] font-mono text-white px-1 py-0.5 leading-none">
-                          {reel.duration}
-                        </span>
-                        {isActive && (
-                          <div className="absolute inset-0 bg-[var(--accent)]/20 flex items-center justify-center">
-                            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] animate-ping" />
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Info */}
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[10px] uppercase font-mono tracking-wider text-[var(--accent)]">
-                            Reel {reel.reelNumber}
-                          </span>
-                          {isActive && (
-                            <span className="text-[9px] uppercase tracking-wider text-black bg-[var(--accent)] px-1.5 py-0.5 font-bold">
-                              Active
-                            </span>
-                          )}
-                        </div>
-                        <h4 className="font-display text-sm text-white font-normal truncate">
-                          {reel.title}
-                        </h4>
-                        <p className="text-[11px] text-white/50 truncate">
-                          {reel.category}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Instagram direct link banner */}
-              <div className="pt-3">
-                <a
-                  href="https://www.instagram.com/kingmarble06?vrfl=ZWl4M2NuZTEzOGEw"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 bg-gradient-to-r from-white/5 to-[var(--accent)]/10 border border-white/10 hover:border-[var(--accent)] transition-colors text-white group"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <svg className="w-4 h-4 text-[var(--accent)] fill-current" viewBox="0 0 24 24">
-                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                    <div className="text-left">
-                      <span className="text-xs font-medium text-white block">@kingmarble06</span>
-                      <span className="text-[10px] text-white/60 block">Follow live yard stories on Instagram</span>
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] uppercase tracking-wider">
+                      <span className="text-white/55 font-mono">{reel.category}</span>
+                      <span className="text-[var(--accent)] font-semibold group-hover:translate-x-1 transition-transform">
+                        Watch Video →
+                      </span>
                     </div>
                   </div>
-                  <span className="text-xs text-[var(--accent)] group-hover:translate-x-1 transition-transform">↗</span>
-                </a>
+                </motion.button>
+              ))}
+            </div>
+          ) : (
+            /* ── MASTER THEATER & PLAYLIST VIEW ── */
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Master Cinema Player (8 cols) */}
+              <div className="lg:col-span-8 bg-[#0E0E11] border border-white/10 overflow-hidden shadow-2xl flex flex-col">
+                <div className="relative bg-black overflow-hidden group flex items-center justify-center">
+                  <video
+                    ref={cinemaVideoRef}
+                    key={activeReel.id}
+                    poster={activeReel.poster}
+                    controls
+                    muted={!activeReel.allowSound}
+                    playsInline
+                    preload="metadata"
+                    onLoadedMetadata={(e) => {
+                      if (!activeReel.allowSound) {
+                        e.currentTarget.muted = true;
+                        e.currentTarget.volume = 0;
+                      }
+                    }}
+                    onPlay={(e) => {
+                      if (!activeReel.allowSound) {
+                        e.currentTarget.muted = true;
+                        e.currentTarget.volume = 0;
+                      }
+                    }}
+                    onVolumeChange={(e) => {
+                      if (!activeReel.allowSound) {
+                        e.currentTarget.muted = true;
+                        e.currentTarget.volume = 0;
+                      }
+                    }}
+                    className={
+                      activeReel.portrait
+                        ? 'aspect-[9/16] max-h-[68vh] w-auto mx-auto object-contain'
+                        : 'aspect-video w-full object-cover'
+                    }
+                  >
+                    {activeReel.webm && (
+                      <source src={activeReel.webm} type="video/webm" />
+                    )}
+                    <source src={activeReel.mp4} type="video/mp4" />
+                    Your browser does not support HTML5 video playback.
+                  </video>
+
+                  {/* Badges on video screen */}
+                  <div className="absolute top-4 left-4 z-10 pointer-events-none flex items-center gap-2 bg-black/80 backdrop-blur-md px-3 py-1.5 border border-white/15 text-[11px] uppercase tracking-wider text-white">
+                    <span>Video {activeReel.reelNumber} of {String(WORLDWIDE_VIDEO_REELS.length).padStart(2, '0')} · {activeReel.duration}</span>
+                  </div>
+
+                  <div className="absolute top-4 right-4 z-10 pointer-events-none bg-black/80 backdrop-blur-md px-3 py-1.5 border border-white/15 text-[11px] uppercase tracking-wider text-[var(--accent)] font-mono">
+                    {activeReel.tag}
+                  </div>
+                </div>
+
+                {/* Video metadata bar + controls */}
+                <div className="p-6 text-left space-y-4 bg-[#111115]">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs uppercase tracking-widest text-[var(--accent)] font-medium">
+                      📍 {activeReel.location}
+                    </span>
+                    <span className="text-[11px] font-mono text-white/50 bg-white/5 px-2.5 py-1 border border-white/10">
+                      {activeReel.allowSound ? 'Audio Included' : 'Silent Quarry Visual'}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl text-white font-light">
+                    {activeReel.title}
+                  </h3>
+                  <p className="text-sm text-[#DDD8CF] font-light leading-relaxed">
+                    {activeReel.description}
+                  </p>
+
+                  <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleSelectReel(
+                            (activeReelIndex - 1 + WORLDWIDE_VIDEO_REELS.length) % WORLDWIDE_VIDEO_REELS.length
+                          )
+                        }
+                        className="px-3.5 py-2 border border-white/15 text-xs uppercase tracking-wider text-white/80 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                      >
+                        ← Prev
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleSelectReel((activeReelIndex + 1) % WORLDWIDE_VIDEO_REELS.length)
+                        }
+                        className="px-3.5 py-2 border border-white/15 text-xs uppercase tracking-wider text-white/80 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                      >
+                        Next →
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => openVideoLightbox(activeReelIndex)}
+                      className="px-4 py-2 bg-[var(--accent)] text-black text-xs uppercase tracking-wider font-semibold hover:bg-white transition-colors cursor-pointer"
+                    >
+                      Full View ⤢
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Playlist / Reel Selector (4 cols) */}
+              <div className="lg:col-span-4 space-y-3 text-left">
+                <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                  <span className="text-xs uppercase tracking-[0.2em] text-white/70 font-medium">
+                    Stone Video Archive
+                  </span>
+                  <span className="text-[11px] font-mono text-[var(--accent)]">
+                    {WORLDWIDE_VIDEO_REELS.length} Videos
+                  </span>
+                </div>
+
+                <div className="space-y-2.5">
+                  {WORLDWIDE_VIDEO_REELS.map((reel, idx) => {
+                    const isActive = idx === activeReelIndex;
+                    return (
+                      <button
+                        key={reel.id}
+                        type="button"
+                        onClick={() => handleSelectReel(idx)}
+                        className={`w-full text-left p-3.5 transition-all duration-300 flex items-center gap-3.5 border cursor-pointer ${
+                          isActive
+                            ? 'bg-white/10 border-[var(--accent)] shadow-lg'
+                            : 'bg-[#111114] border-white/10 hover:border-white/30 hover:bg-white/5'
+                        }`}
+                      >
+                        {/* Thumbnail with duration badge */}
+                        <div className="relative w-24 h-16 shrink-0 bg-black overflow-hidden border border-white/10">
+                          <img
+                            src={reel.poster}
+                            alt={reel.title}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                          <span className="absolute bottom-1 right-1 bg-black/85 text-[10px] font-mono text-white px-1 py-0.5 leading-none">
+                            {reel.duration}
+                          </span>
+                          {isActive && (
+                            <div className="absolute inset-0 bg-[var(--accent)]/20 flex items-center justify-center">
+                              <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] animate-ping" />
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Info */}
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-[10px] uppercase font-mono tracking-wider text-[var(--accent)]">
+                              Reel {reel.reelNumber}
+                            </span>
+                            {isActive && (
+                              <span className="text-[9px] uppercase tracking-wider text-black bg-[var(--accent)] px-1.5 py-0.5 font-bold">
+                                Active
+                              </span>
+                            )}
+                          </div>
+                          <h4 className="font-display text-sm text-white font-normal truncate">
+                            {reel.title}
+                          </h4>
+                          <p className="text-[11px] text-white/50 truncate">
+                            {reel.category}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Instagram direct link banner */}
+                <div className="pt-3">
+                  <a
+                    href="https://www.instagram.com/kingmarble06?vrfl=ZWl4M2NuZTEzOGEw"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3.5 bg-gradient-to-r from-white/5 to-[var(--accent)]/10 border border-white/10 hover:border-[var(--accent)] transition-colors text-white group"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <svg className="w-4 h-4 text-[var(--accent)] fill-current" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                      </svg>
+                      <div className="text-left">
+                        <span className="text-xs font-medium text-white block">@kingmarble06</span>
+                        <span className="text-[10px] text-white/60 block">Follow live yard stories on Instagram</span>
+                      </div>
+                    </div>
+                    <span className="text-xs text-[var(--accent)] group-hover:translate-x-1 transition-transform">↗</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
+
+      {/* ── 7. FULL-SCREEN VIDEO LIGHTBOX MODAL ── */}
+      <AnimatePresence>
+        {lightboxReel && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxReel.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setLightboxVideoIndex(null)}
+            className="fixed inset-0 z-[65] bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-8 text-white"
+          >
+            {/* Top Bar */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-6xl w-full mx-auto flex items-start sm:items-center justify-between gap-4"
+            >
+              <div className="text-left space-y-1">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.2em]">
+                  <span className="text-[var(--accent)] font-semibold">
+                    Video {lightboxReel.reelNumber} of {String(WORLDWIDE_VIDEO_REELS.length).padStart(2, '0')} · {lightboxReel.duration}
+                  </span>
+                  <span className="text-white/30">·</span>
+                  <span className="text-white/70 font-mono">
+                    {lightboxReel.allowSound ? 'Audio Included' : 'Silent Quarry Visual'}
+                  </span>
+                </div>
+                <h3 className="font-display text-xl sm:text-3xl text-white font-light">
+                  {lightboxReel.title}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setLightboxVideoIndex(null)}
+                className="w-11 h-11 shrink-0 border border-white/20 text-white flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                aria-label="Close video player"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Center Video Stage */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex-1 flex items-center justify-center my-4 max-w-6xl w-full mx-auto min-h-0"
+            >
+              <div className="w-full h-full flex items-center justify-center bg-black border border-white/10 shadow-2xl overflow-hidden">
+                <video
+                  key={lightboxReel.id}
+                  poster={lightboxReel.poster}
+                  controls
+                  autoPlay
+                  muted={!lightboxReel.allowSound}
+                  playsInline
+                  preload="auto"
+                  onLoadedMetadata={(e) => {
+                    if (!lightboxReel.allowSound) {
+                      e.currentTarget.muted = true;
+                      e.currentTarget.volume = 0;
+                    }
+                  }}
+                  onPlay={(e) => {
+                    if (!lightboxReel.allowSound) {
+                      e.currentTarget.muted = true;
+                      e.currentTarget.volume = 0;
+                    }
+                  }}
+                  onVolumeChange={(e) => {
+                    if (!lightboxReel.allowSound) {
+                      e.currentTarget.muted = true;
+                      e.currentTarget.volume = 0;
+                    }
+                  }}
+                  className="max-h-[70vh] max-w-full w-auto h-auto object-contain"
+                >
+                  {lightboxReel.webm && (
+                    <source src={lightboxReel.webm} type="video/webm" />
+                  )}
+                  <source src={lightboxReel.mp4} type="video/mp4" />
+                  Your browser does not support HTML5 video playback.
+                </video>
+              </div>
+            </div>
+
+            {/* Bottom Controls & Info Bar */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-6xl w-full mx-auto border-t border-white/10 pt-4 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left"
+            >
+              <div className="space-y-1 max-w-2xl">
+                <span className="text-[11px] uppercase tracking-widest text-[var(--accent)] block">
+                  📍 {lightboxReel.location}
+                </span>
+                <p className="text-xs text-white/75 font-light leading-relaxed">
+                  {lightboxReel.description}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxVideoIndex(
+                      (prev) => (prev - 1 + WORLDWIDE_VIDEO_REELS.length) % WORLDWIDE_VIDEO_REELS.length
+                    )
+                  }
+                  className="px-4 py-2.5 border border-white/20 text-xs uppercase tracking-wider text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                >
+                  ← Previous
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxVideoIndex((prev) => (prev + 1) % WORLDWIDE_VIDEO_REELS.length)
+                  }
+                  className="px-4 py-2.5 border border-white/20 text-xs uppercase tracking-wider text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                >
+                  Next →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const title = lightboxReel.title;
+                    setLightboxVideoIndex(null);
+                    openQuoteModal(title);
+                  }}
+                  className="px-5 py-2.5 bg-[var(--accent)] text-black text-xs uppercase tracking-wider font-semibold hover:bg-white transition-colors cursor-pointer"
+                >
+                  Get a Quote →
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ── 9. DIRECT BLOCK RESERVATION CALL TO ACTION ── */}
       <section className="py-24 sm:py-36 bg-[#08080A] text-white relative overflow-hidden">
