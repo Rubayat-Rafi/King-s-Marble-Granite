@@ -1,26 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { STONES, COMPANY_INFO } from '../data/content';
+import { COMPANY_INFO } from '../data/content';
 import { useStoneTheme } from '../context/StoneThemeContext';
 import { getQuoteChannelLinks } from '../utils/quoteLinks';
 
 export default function Contact() {
   const { activeStone } = useStoneTheme();
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    projectType: 'Kitchen Countertops & Island',
-    stonePreference: STONES[0]?.name || 'Thassos Pure White',
-    notes: '',
-  });
-  const quoteLinks = getQuoteChannelLinks(formData);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormSubmitted(true);
-  };
+  const quoteLinks = getQuoteChannelLinks();
 
   return (
     <div className="bg-[var(--bg)] text-[var(--text)] transition-colors duration-700 min-h-screen">
@@ -187,7 +173,7 @@ export default function Contact() {
               </div>
             </motion.div>
 
-            {/* Direct Form */}
+            {/* Get a Quote Directly (Form Hidden) */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -195,194 +181,97 @@ export default function Contact() {
               transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="col-span-12 lg:col-span-7 border border-[var(--line)] p-8 sm:p-12 bg-[var(--bg)] transition-colors duration-700"
             >
-              {formSubmitted ? (
-                <div className="text-left py-8 space-y-5">
+              <div className="space-y-8 text-left">
+                <div className="space-y-3 border-b border-[var(--line)] pb-6">
                   <span className="text-label text-xs text-[var(--accent)] tracking-widest block">
-                    Quote Request Ready
+                    Get a Quote · No Fixed Pricing
                   </span>
-                  <h3 className="font-display text-3xl sm:text-4xl text-[var(--text)] font-light">
-                    Thank you, {formData.name || 'Valued Client'}.
+                  <h3 className="font-display text-3xl sm:text-4xl font-light text-[var(--text)]">
+                    Request a Custom Quote
                   </h3>
-                  <p className="text-sm text-[var(--text-muted)] font-light leading-relaxed max-w-lg">
-                    We will reach out to <strong className="text-[var(--text)]">{formData.phone}</strong> shortly. You can also send your project details right now through Call, Email, SMS, or WhatsApp:
+                  <p className="text-sm text-[var(--text-muted)] font-light leading-relaxed max-w-xl">
+                    Every Marble, Granite, Quartz, and Quartzite project is custom quoted based on stone selection and exact measurements. Reach our team directly through Call, Email, SMS, or WhatsApp.
                   </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs pt-1">
-                    <a href={quoteLinks.callOfficeHref} className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors">
-                      <span className="block font-semibold text-[var(--text)]">Call Office</span>
-                      <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.officePhone}</span>
-                    </a>
-                    <a href={quoteLinks.emailHref} className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors">
-                      <span className="block font-semibold text-[var(--text)]">Email</span>
-                      <span className="text-[10px] text-[var(--text-muted)]">kingmarble06</span>
-                    </a>
-                    <a href={quoteLinks.smsHref} className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors">
-                      <span className="block font-semibold text-[var(--text)]">SMS</span>
-                      <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.cellPhone}</span>
-                    </a>
-                    <a href={quoteLinks.whatsappHref} target="_blank" rel="noopener noreferrer" className="px-3 py-2.5 border border-[var(--accent)]/60 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 text-center transition-colors">
-                      <span className="block font-semibold text-[var(--accent)]">WhatsApp</span>
-                      <span className="text-[10px] text-[var(--text)]">Personal</span>
-                    </a>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setFormSubmitted(false)}
-                    className="btn-primary-luxury text-xs mt-4 cursor-pointer"
-                  >
-                    Submit Another Inquiry
-                  </button>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6 text-left">
-                  <div className="space-y-2">
-                    <span className="text-label text-xs text-[var(--accent)] tracking-widest block">
-                      Get a Quote · No Fixed Pricing
-                    </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-light text-[var(--text)]">
-                      Request Consultation &amp; Quote
-                    </h3>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-label text-xs text-[var(--text)] block">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. Victoria Vance"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-[var(--bg)] border border-[var(--line)] px-4 py-3 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--text)]"
-                      />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* 1. Call (Office & Cell) */}
+                  <div className="p-5 border border-[var(--line)] space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
+                      <svg className="w-4 h-4 text-[var(--accent)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                      <span>Call</span>
                     </div>
-                    <div className="space-y-2">
-                      <label className="text-label text-xs text-[var(--text)] block">
-                        Phone Number *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="(504) 723-7898"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-[var(--bg)] border border-[var(--line)] px-4 py-3 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--text)]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-label text-xs text-[var(--text)] block">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="client@residence.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-[var(--bg)] border border-[var(--line)] px-4 py-3 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--text)]"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-label text-xs text-[var(--text)] block">
-                        Project Scope
-                      </label>
-                      <select
-                        value={formData.projectType}
-                        onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                        className="w-full bg-[var(--bg)] border border-[var(--line)] px-4 py-3 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--text)]"
-                      >
-                        <option>Kitchen Countertops &amp; Island</option>
-                        <option>Mitered Waterfall Island &amp; Slab Backsplash</option>
-                        <option>Master Bathroom Vanity &amp; Shower</option>
-                        <option>Floor-to-Ceiling Fireplace</option>
-                        <option>Outdoor Kitchen &amp; Al Fresco Bar</option>
-                        <option>Commercial / Hospitality Installation</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-label text-xs text-[var(--text)] block">
-                      Stone Preference
-                    </label>
-                    <select
-                      value={formData.stonePreference}
-                      onChange={(e) => setFormData({ ...formData, stonePreference: e.target.value })}
-                      className="w-full bg-[var(--bg)] border border-[var(--line)] px-4 py-3 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--text)]"
-                    >
-                      {STONES.map((stone) => (
-                        <option key={stone.id} value={stone.name}>
-                          {stone.name} ({stone.category})
-                        </option>
-                      ))}
-                      <option value="Undecided">Undecided / Request Material Advice</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-label text-xs text-[var(--text)] block">
-                      Project Notes or Approximate Dimensions
-                    </label>
-                    <textarea
-                      rows={4}
-                      placeholder="Share dimensions, drawings, or specific edge details..."
-                      value={formData.notes}
-                      onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      className="w-full bg-[var(--bg)] border border-[var(--line)] px-4 py-3 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--text)]"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="btn-primary-luxury w-full text-xs !py-4 cursor-pointer"
-                  >
-                    Get a Quote →
-                  </button>
-
-                  {/* Direct 4-Channel Quote Bar */}
-                  <div className="pt-5 border-t border-[var(--line)] space-y-3">
-                    <span className="text-label text-[11px] text-[var(--accent)] tracking-widest block">
-                      Or Request a Quote Instantly Via
-                    </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                    <div className="space-y-1.5 text-xs">
                       <a
                         href={quoteLinks.callOfficeHref}
-                        className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
+                        className="flex items-center justify-between text-[var(--text)] hover:text-[var(--accent)] transition-colors"
                       >
-                        <span className="block font-semibold text-[var(--text)]">Call Office</span>
-                        <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.officePhone}</span>
+                        <span className="text-[var(--text-muted)]">Office:</span>
+                        <span className="font-semibold">{COMPANY_INFO.officePhone} ↗</span>
                       </a>
                       <a
-                        href={quoteLinks.emailHref}
-                        className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
+                        href={quoteLinks.callCellHref}
+                        className="flex items-center justify-between text-[var(--text)] hover:text-[var(--accent)] transition-colors"
                       >
-                        <span className="block font-semibold text-[var(--text)]">Email</span>
-                        <span className="text-[10px] text-[var(--text-muted)]">kingmarble06</span>
-                      </a>
-                      <a
-                        href={quoteLinks.smsHref}
-                        className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
-                      >
-                        <span className="block font-semibold text-[var(--text)]">SMS</span>
-                        <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.cellPhone}</span>
-                      </a>
-                      <a
-                        href={quoteLinks.whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3 py-2.5 border border-[var(--accent)]/60 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 text-center transition-colors"
-                      >
-                        <span className="block font-semibold text-[var(--accent)]">WhatsApp</span>
-                        <span className="text-[10px] text-[var(--text)]">Personal</span>
+                        <span className="text-[var(--text-muted)]">Cell:</span>
+                        <span className="font-semibold">{COMPANY_INFO.cellPhone} ↗</span>
                       </a>
                     </div>
                   </div>
-                </form>
-              )}
+
+                  {/* 2. Email */}
+                  <a
+                    href={quoteLinks.emailHref}
+                    className="p-5 border border-[var(--line)] hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-3 group"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                      <svg className="w-4 h-4 text-[var(--accent)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                      <span>Email</span>
+                    </div>
+                    <span className="text-xs text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors truncate">
+                      {COMPANY_INFO.email} ↗
+                    </span>
+                  </a>
+
+                  {/* 3. SMS */}
+                  <a
+                    href={quoteLinks.smsHref}
+                    className="p-5 border border-[var(--line)] hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-3 group"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                      <svg className="w-4 h-4 text-[var(--accent)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                      </svg>
+                      <span>SMS</span>
+                    </div>
+                    <span className="text-xs text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors">
+                      Text Cell: {COMPANY_INFO.cellPhone} ↗
+                    </span>
+                  </a>
+
+                  {/* 4. WhatsApp (Personal) */}
+                  <a
+                    href={quoteLinks.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-5 border border-[var(--accent)]/60 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 transition-colors flex flex-col justify-between gap-3 group"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5L2 22l5.156-1.359c1.469.797 3.141 1.219 4.875 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z" />
+                      </svg>
+                      <span>WhatsApp (Personal)</span>
+                    </div>
+                    <span className="text-xs text-[var(--text)]">
+                      Message {COMPANY_INFO.cellPhone} ↗
+                    </span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>

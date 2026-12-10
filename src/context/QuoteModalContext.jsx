@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { QuoteModalContext } from './quoteModalState';
 
 export function QuoteModalProvider({ children }) {
@@ -23,16 +23,19 @@ export function QuoteModalProvider({ children }) {
     }));
   }, []);
 
+  const value = useMemo(
+    () => ({
+      isOpen: state.isOpen,
+      openCount: state.openCount,
+      defaultProject: state.defaultProject,
+      openQuoteModal,
+      closeQuoteModal,
+    }),
+    [state.isOpen, state.openCount, state.defaultProject, openQuoteModal, closeQuoteModal]
+  );
+
   return (
-    <QuoteModalContext.Provider
-      value={{
-        isOpen: state.isOpen,
-        openCount: state.openCount,
-        defaultProject: state.defaultProject,
-        openQuoteModal,
-        closeQuoteModal,
-      }}
-    >
+    <QuoteModalContext.Provider value={value}>
       {children}
     </QuoteModalContext.Provider>
   );

@@ -56,10 +56,9 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `text-xs uppercase tracking-[0.18em] font-semibold transition-colors duration-200 py-1 border-b-2 ${
-                    isActive
-                      ? 'border-[#C9A44C] text-[#C9A44C]'
-                      : 'border-transparent text-[#171717] hover:text-[#C9A44C]'
+                  `text-xs uppercase tracking-[0.18em] font-semibold transition-colors duration-200 py-1 border-b-2 ${isActive
+                    ? 'border-[#C9A44C] text-[#C9A44C]'
+                    : 'border-transparent text-[#171717] hover:text-[#C9A44C]'
                   }`
                 }
               >
@@ -102,8 +101,7 @@ export default function Navbar() {
                   to={link.to}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `text-sm uppercase tracking-widest font-semibold py-2 transition-colors ${
-                      isActive ? 'text-[#C9A44C]' : 'text-[#171717] hover:text-[#C9A44C]'
+                    `text-sm uppercase tracking-widest font-semibold py-2 transition-colors ${isActive ? 'text-[#C9A44C]' : 'text-[#171717] hover:text-[#C9A44C]'
                     }`
                   }
                 >
