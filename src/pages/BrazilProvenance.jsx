@@ -317,7 +317,7 @@ export default function BrazilProvenance() {
               </div>
             </motion.div>
 
-            {/* Musa's Photo at the Top */}
+            {/* Co-Founders Photo at the Top */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -326,15 +326,15 @@ export default function BrazilProvenance() {
             >
               <div className="relative aspect-[4/5] overflow-hidden border border-white/15 bg-[#111114] shadow-2xl">
                 <img
-                  src="/brazil/owner-quarry-summit.webp"
-                  alt="Musa — Co-Founder of King's Marble & Granite"
-                  className="w-full h-full object-cover object-top"
+                  src="/brazil/superdome-founders-column.webp"
+                  alt="Co-Founders Hussain & Musa of King's Marble & Granite"
+                  className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5">
                   <span className="text-[10px] uppercase tracking-[0.22em] text-[var(--accent)] font-semibold block">
-                    Co-Founder · Worldwide Quarry Selection
+                    Co-Founders · Worldwide Stone Sourcing
                   </span>
-                  <p className="font-display text-2xl text-white font-light">Musa</p>
+                  <p className="font-display text-2xl text-white font-light">Hussain &amp; Musa</p>
                 </div>
               </div>
             </motion.div>
