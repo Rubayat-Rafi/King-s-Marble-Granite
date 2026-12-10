@@ -19,11 +19,10 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm text-[#DED5C5] max-w-sm leading-relaxed">
-              Direct importers and master fabricators of rare Italian marble, Brazilian quartzite,
-              and granite. Specializing in vein-matched waterfall islands, monolithic backsplashes, and custom stone installations.
+              Direct importers and master fabricators of products sourced from all over the world — including rare marble, quartzite, granite, and quartz. Specializing in vein-matched waterfall islands, monolithic backsplashes, and custom stone installations.
             </p>
             <div className="pt-2 text-xs text-[#C9A44C] font-semibold tracking-wider">
-              ✦ 18 Years in Business · Marble, Granite, Quartz &amp; Quartzite
+              ✦ Over 31 Years of Experience · Products Sourced From All Over the World
             </div>
           </div>
 
@@ -91,12 +90,19 @@ export default function Footer() {
                 <p className="text-[#C9A44C]">Sunday: Closed</p>
               </div>
               <p className="pt-2 text-[#C9A44C] font-semibold">
+                <a href="tel:+15043666680" className="hover:underline">
+                  Office: (504) 366-6680
+                </a>
+              </p>
+              <p className="text-[#C9A44C] font-semibold">
                 <a href="tel:+15047237898" className="hover:underline">
-                  +1 (504) 723-7898
+                  Cell: (504) 723-7898
                 </a>
               </p>
               <p className="text-[#DED5C5]">
-                info@kingsmarbleandgranite.com
+                <a href="mailto:kingmarble06@yahoo.com" className="hover:text-[#C9A44C] transition-colors">
+                  kingmarble06@yahoo.com
+                </a>
               </p>
               <p className="pt-1">
                 <a
@@ -117,7 +123,7 @@ export default function Footer() {
           <p>© {currentYear} King&apos;s Marble &amp; Granite. All rights reserved.</p>
           <div className="flex gap-6 uppercase tracking-wider text-[11px]">
             <span>1848 Industrial Blvd, Harvey, LA</span>
-            <span>18 Years in Business · Harvey, LA</span>
+            <span>Over 31 Years of Experience · Harvey, LA</span>
           </div>
         </div>
       </div>

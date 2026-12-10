@@ -46,7 +46,7 @@ export default function Placeholders() {
             Kings Marble &amp; Granite is a stone fabrication studio in Harvey, Louisiana.
           </h2>
           <p className="text-[17px] text-[var(--text-muted)] font-light leading-relaxed">
-            We work with interior architects, general contractors, and private estate owners who require sub-millimeter tolerances. Slabs are imported directly from Italian and Brazilian quarries, milled on our 5-axis CNC diamond waterjets, and installed by our bonded craftsmen.
+            We work with interior architects, general contractors, and private estate owners who require sub-millimeter tolerances. Products are sourced from premier quarries all over the world, milled on our 5-axis CNC diamond waterjets, and installed by our bonded craftsmen.
           </p>
           <div className="pt-6 grid grid-cols-3 gap-6 text-xs text-[var(--text-muted)]">
             <div>
@@ -76,7 +76,11 @@ export default function Placeholders() {
               Begin your commission.
             </h2>
             <p className="text-sm text-[var(--text-muted)] font-light leading-relaxed">
-              Call our Harvey studio directly at{' '}
+              Call our Harvey office at{' '}
+              <a href="tel:+15043666680" className="text-[var(--text)] underline font-medium">
+                (504) 366-6680
+              </a>{' '}
+              or cell at{' '}
               <a href="tel:+15047237898" className="text-[var(--text)] underline font-medium">
                 (504) 723-7898
               </a>{' '}
@@ -144,7 +148,7 @@ export default function Placeholders() {
               >
                 1848 Industrial Blvd, Harvey, LA 70058 ↗
               </a>{' '}
-              · (504) 723-7898 ·{' '}
+              · Office: (504) 366-6680 · Cell: (504) 723-7898 ·{' '}
               <a
                 href="https://www.instagram.com/kingmarble06?vrfl=ZWl4M2NuZTEzOGEw"
                 target="_blank"

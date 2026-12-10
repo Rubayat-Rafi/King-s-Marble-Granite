@@ -60,24 +60,45 @@ export default function AboutHeritage() {
             </h2>
 
             <p className="text-[17px] sm:text-[18px] text-[var(--text-muted)] font-light leading-relaxed max-w-xl">
-              King&apos;s Marble &amp; Granite has been in business for 18 years, founded in Harvey, Louisiana by Hussein &amp; Musa. We specialize in Marble, Granite, Quartz &amp; Quartzite — our work stands out above the rest.
+              Backed by over 31 years of experience and founded in Harvey, Louisiana by Hussein &amp; Musa, King&apos;s Marble &amp; Granite specializes in Marble, Granite, Quartz &amp; Quartzite — featuring products sourced from all over the world so our work stands out above the rest.
             </p>
           </motion.div>
 
-          {/* Master Craftsman / Atelier Founder Portrait with Framer Motion Fade-In */}
+          {/* Master Craftsmen / Co-Founders Showcase (Musa first + Hussain slot) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 30 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
-            <div className="relative h-[480px] sm:h-[580px] overflow-hidden border border-[var(--line)] bg-[#0B0B0C] shadow-2xl group">
+            <div className="relative h-[400px] sm:h-[500px] overflow-hidden border border-[var(--line)] bg-[#0B0B0C] shadow-2xl group">
+              <img
+                src="/brazil/superdome-founder-solo.webp"
+                alt="Musa — Co-Founder of King's Marble & Granite"
+                className="w-full h-full object-cover object-top transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--accent)] font-medium block">
+                  Co-Founder
+                </span>
+                <p className="font-display text-xl text-white font-light">Musa</p>
+              </div>
+            </div>
+
+            {/* TODO: Replace src & label with Hussain's solo photo once added to public/ */}
+            <div className="relative h-[400px] sm:h-[500px] overflow-hidden border border-[var(--line)] bg-[#0B0B0C] shadow-2xl group">
               <img
                 src="/brazil/superdome-founders-column.webp"
                 alt="Co-Founders Hussein & Musa of King's Marble & Granite"
-                className="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                className="w-full h-full object-cover object-top transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
               />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--accent)] font-medium block">
+                  Co-Founders
+                </span>
+                <p className="font-display text-xl text-white font-light">Hussain &amp; Musa</p>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -109,22 +130,22 @@ export default function AboutHeritage() {
               </div>
               <div className="md:col-span-4">
                 <h4 className="font-display text-2xl sm:text-3xl text-[var(--text)] font-light">
-                  Direct Whole-Block Quarry Selection
+                  Worldwide Stone Sourcing
                 </h4>
                 <span className="text-xs uppercase tracking-widest text-[var(--accent)] block mt-1 font-medium">
-                  Provenance &amp; Structural Integrity
+                  Sourced From All Over the World
                 </span>
               </div>
               <div className="md:col-span-6 space-y-3">
                 <p className="text-sm sm:text-base text-[var(--text-muted)] font-light leading-relaxed">
-                  Commercial discounters buy leftover distributor bundles with disguised fracture lines and synthetic resin fillers. We import first-quality whole monolith blocks directly from historic quarries in Carrara, Italy and Brazil, certifying pure mineral authenticity before fabrication begins.
+                  Commercial discounters buy leftover distributor bundles with disguised fracture lines and synthetic resin fillers. Our products are sourced from all over the world — importing first-quality whole monolith blocks directly from premier quarries worldwide, certifying pure mineral authenticity before fabrication begins.
                 </p>
                 <div>
                   <Link
-                    to="/brazil"
+                    to="/worldwide"
                     className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[var(--accent)] hover:text-white font-medium border-b border-[var(--accent)] pb-0.5 transition-colors"
                   >
-                    <span>Read The Owner&apos;s Brazil Expedition Story</span>
+                    <span>Explore Our Worldwide Stone Sourcing</span>
                     <span>→</span>
                   </Link>
                 </div>
@@ -163,7 +184,7 @@ export default function AboutHeritage() {
                   In-House Master Artisans
                 </h4>
                 <span className="text-xs uppercase tracking-widest text-[var(--accent)] block mt-1 font-medium">
-                  18 Years of Craftsmanship
+                  Over 31 Years of Experience
                 </span>
               </div>
               <div className="md:col-span-6">

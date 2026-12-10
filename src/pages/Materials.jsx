@@ -59,7 +59,7 @@ export default function Materials() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#DDD8CF] max-w-2xl font-light leading-relaxed">
-              Every project photograph sorted accurately by space and application — kitchens, waterfall islands, bathrooms, fireplaces, outdoor bars, commercial lounges, slabs, and our Harvey showroom.
+              Browse our Marble, Granite, Quartz, and Quartzite installations sourced from all over the world — organized by space across kitchens, waterfall islands, bathrooms, fireplaces, outdoor bars, commercial lounges, and slabs.
             </p>
           </motion.div>
         </div>

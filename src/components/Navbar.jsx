@@ -27,8 +27,11 @@ export default function Navbar() {
           </div>
           <div className="flex items-center gap-6 text-[11px] tracking-wider">
             <span className="hidden sm:inline text-[#DED5C5]">Mon – Sat: 8:00 AM – 5:00 PM (Sun Closed)</span>
+            <a href="tel:+15043666680" className="text-[#C9A44C] font-semibold hover:underline tracking-widest">
+              Office: (504) 366-6680
+            </a>
             <a href="tel:+15047237898" className="text-[#C9A44C] font-semibold hover:underline tracking-widest">
-              +1 (504) 723-7898
+              Cell: (504) 723-7898
             </a>
           </div>
         </div>

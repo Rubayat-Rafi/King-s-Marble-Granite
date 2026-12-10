@@ -3,10 +3,12 @@ import { Link } from 'react-router';
 import { motion } from 'framer-motion';
 import { SERVICES, EDGE_PROFILES } from '../data/content';
 import { useStoneTheme } from '../context/StoneThemeContext';
+import { useQuoteModal } from '../context/quoteModalState';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
 
 export default function Services() {
   const { activeStone } = useStoneTheme();
+  const { openQuoteModal } = useQuoteModal();
 
   return (
     <div className="bg-[var(--bg)] text-[var(--text)] transition-colors duration-700 min-h-screen">
@@ -38,13 +40,17 @@ export default function Services() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#DDD8CF] max-w-2xl font-light leading-relaxed">
-              King&apos;s Marble &amp; Granite has been in business for 18 years. We specialize in Marble, Granite, Quartz &amp; Quartzite — crafting custom countertops, waterfall islands, vanities, fireplaces, and outdoor stations in-house.
+              With over 31 years of experience, King&apos;s Marble &amp; Granite specializes in Marble, Granite, Quartz &amp; Quartzite with products sourced from all over the world — crafting custom countertops, waterfall islands, vanities, fireplaces, and outdoor stations in-house.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-6 text-xs text-[#DDD8CF]/80">
               <div className="flex items-center gap-2">
                 <span className="text-[var(--accent)] font-semibold">✦</span>
-                <span>18 Years in Business</span>
+                <span>Over 31 Years of Experience</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--accent)] font-semibold">✦</span>
+                <span>Products Sourced From All Over the World</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[var(--accent)] font-semibold">✦</span>
@@ -98,12 +104,13 @@ export default function Services() {
                   </p>
 
                   <div className="pt-2">
-                    <Link
-                      to="/contact"
-                      className="btn-primary-luxury inline-block"
+                    <button
+                      type="button"
+                      onClick={() => openQuoteModal(service.title)}
+                      className="btn-primary-luxury inline-block cursor-pointer"
                     >
-                      Inquire Now
-                    </Link>
+                      Get a Quote
+                    </button>
                   </div>
                 </div>
 
@@ -247,11 +254,15 @@ export default function Services() {
             Bring your blueprints, cabinet layouts, or architectural drawings to our Harvey slab yard for a complimentary vein continuation review and formal estimate.
           </p>
           <div className="pt-4 flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="btn-primary-luxury">
-              Schedule Studio Consultation
-            </Link>
-            <a href="tel:+15047237898" className="btn-outline-luxury">
-              Direct Desk: (504) 723-7898
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="btn-primary-luxury cursor-pointer"
+            >
+              Get a Quote
+            </button>
+            <a href="tel:+15043666680" className="btn-outline-luxury">
+              Office: (504) 366-6680
             </a>
           </div>
         </motion.div>

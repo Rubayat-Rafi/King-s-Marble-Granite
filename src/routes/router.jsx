@@ -43,6 +43,10 @@ const router = createBrowserRouter([
         element: <Contact />,
       },
       {
+        path: "worldwide",
+        element: <BrazilProvenance />,
+      },
+      {
         path: "brazil",
         element: <BrazilProvenance />,
       },

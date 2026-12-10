@@ -1,11 +1,12 @@
 import React from 'react';
-import { Link } from 'react-router';
 import { motion } from 'framer-motion';
 import { useStoneTheme } from '../context/StoneThemeContext';
+import { useQuoteModal } from '../context/quoteModalState';
 import CraftProcess from '../components/CraftProcess';
 
 export default function Process() {
   const { activeStone } = useStoneTheme();
+  const { openQuoteModal } = useQuoteModal();
 
   return (
     <div className="bg-[var(--bg)] text-[var(--text)] transition-colors duration-700 min-h-screen">
@@ -43,7 +44,11 @@ export default function Process() {
             <div className="pt-2 flex flex-wrap gap-6 text-xs text-[#DDD8CF]/80">
               <div className="flex items-center gap-2">
                 <span className="text-[var(--accent)] font-semibold">✦</span>
-                <span>18 Years in Business</span>
+                <span>Over 31 Years of Experience</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--accent)] font-semibold">✦</span>
+                <span>Products Sourced From All Over the World</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[var(--accent)] font-semibold">✦</span>
@@ -80,11 +85,15 @@ export default function Process() {
             Tour our Harvey slab reserve and observe 5-axis CNC diamond waterjets in action. Our master craftspeople will guide you through current blocks and vein flow layouts.
           </p>
           <div className="pt-4 flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="btn-primary-luxury">
-              Schedule Harvey Atelier Tour
-            </Link>
-            <a href="tel:+15047237898" className="btn-outline-luxury">
-              Direct Desk: (504) 723-7898
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="btn-primary-luxury cursor-pointer"
+            >
+              Get a Quote
+            </button>
+            <a href="tel:+15043666680" className="btn-outline-luxury">
+              Office: (504) 366-6680
             </a>
           </div>
         </motion.div>

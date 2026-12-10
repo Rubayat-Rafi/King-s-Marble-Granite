@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStoneTheme } from '../context/StoneThemeContext';
+import { useQuoteModal } from '../context/quoteModalState';
 
 export default function Header() {
   const { activeStone } = useStoneTheme();
+  const { openQuoteModal } = useQuoteModal();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -23,7 +25,7 @@ export default function Header() {
     { label: 'Services', href: '/services', isRoute: true },
     { label: 'Portfolio', href: '/portfolio', isRoute: true },
     { label: 'Process', href: '/process', isRoute: true },
-    { label: 'Brazil Direct', href: '/brazil', isRoute: true },
+    { label: 'Worldwide', href: '/worldwide', isRoute: true },
     { label: 'About', href: '/about', isRoute: true },
     { label: 'Contact', href: '/contact', isRoute: true },
   ];
@@ -90,9 +92,9 @@ export default function Header() {
             </a>
             <span className="hidden lg:inline text-current opacity-30">|</span>
             <a
-              href="tel:+15047237898"
+              href="tel:+15043666680"
               className="inline-flex items-center gap-1.5 font-semibold tracking-wider hover:text-[var(--accent)] transition-colors group"
-              title="Call King's Marble & Granite directly"
+              title="Call Office"
             >
               <svg
                 className="w-3.5 h-3.5 shrink-0 text-[var(--accent)] transition-transform group-hover:scale-110"
@@ -103,12 +105,20 @@ export default function Header() {
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <span className="text-[var(--accent)] font-semibold">(504) 723-7898</span>
+              <span className="text-[var(--accent)] font-semibold">Office: (504) 366-6680</span>
             </a>
             <span className="hidden sm:inline text-current opacity-30">|</span>
+            <a
+              href="tel:+15047237898"
+              className="hidden sm:inline-flex items-center gap-1 font-medium tracking-wider hover:text-[var(--accent)] transition-colors"
+              title="Call Cell"
+            >
+              <span>Cell: (504) 723-7898</span>
+            </a>
+            <span className="hidden xl:inline text-current opacity-30">|</span>
             <Link
               to="/contact"
-              className="hidden sm:inline uppercase tracking-[0.18em] text-[10px] sm:text-[11px] font-semibold text-[var(--accent)] hover:underline"
+              className="hidden xl:inline uppercase tracking-[0.18em] text-[10px] sm:text-[11px] font-semibold text-[var(--accent)] hover:underline"
             >
               Tour Slab Yard →
             </Link>
@@ -156,12 +166,13 @@ export default function Header() {
           {/* Action Button (Desktop Only) & Mobile Hamburger Trigger */}
           <div className="flex items-center gap-4 sm:gap-6">
             <div className="hidden md:block">
-              <Link
-                to="/contact"
-                className="btn-primary-luxury text-xs !py-2.5 !px-5"
+              <button
+                type="button"
+                onClick={() => openQuoteModal()}
+                className="btn-primary-luxury text-xs !py-2.5 !px-5 cursor-pointer"
               >
-                Request estimate
-              </Link>
+                Get a Quote
+              </button>
             </div>
 
             {/* Luxury Animated Hamburger Menu Trigger */}
@@ -235,13 +246,16 @@ export default function Header() {
 
               <div className="pt-6 border-t border-[var(--line)] flex flex-col gap-4">
                 {/* Primary CTA Button Inside Mobile Drawer */}
-                <Link
-                  to="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="btn-primary-luxury w-full text-center text-xs !py-3 tracking-[0.18em]"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openQuoteModal();
+                  }}
+                  className="btn-primary-luxury w-full text-center text-xs !py-3 tracking-[0.18em] cursor-pointer"
                 >
-                  Request estimate
-                </Link>
+                  Get a Quote
+                </button>
 
                 <div className="space-y-1.5 text-xs text-[var(--text-muted)] pt-1">
                   <a
@@ -253,14 +267,28 @@ export default function Header() {
                     1848 Industrial Blvd, Harvey, LA 70058 ↗
                   </a>
                   <p>Mon – Sat: 8:00 AM – 5:00 PM</p>
-                </div>
-                <div className="flex items-center justify-between pt-1">
                   <a
-                    href="tel:+15047237898"
-                    className="text-xs uppercase tracking-wider text-[var(--accent)] font-semibold inline-flex items-center gap-1.5"
+                    href="mailto:kingmarble06@yahoo.com"
+                    className="block hover:text-[var(--accent)] transition-colors"
                   >
-                    Direct: (504) 723-7898
+                    kingmarble06@yahoo.com
                   </a>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-col gap-1">
+                    <a
+                      href="tel:+15043666680"
+                      className="text-xs uppercase tracking-wider text-[var(--accent)] font-semibold inline-flex items-center gap-1.5"
+                    >
+                      Office: (504) 366-6680
+                    </a>
+                    <a
+                      href="tel:+15047237898"
+                      className="text-xs uppercase tracking-wider text-[var(--text)] font-medium inline-flex items-center gap-1.5"
+                    >
+                      Cell: (504) 723-7898
+                    </a>
+                  </div>
                   <a
                     href="https://www.instagram.com/kingmarble06?vrfl=ZWl4M2NuZTEzOGEw"
                     target="_blank"

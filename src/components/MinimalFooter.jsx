@@ -1,10 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { motion } from 'framer-motion';
+import { COMPANY_INFO } from '../data/content';
+import { useQuoteModal } from '../context/quoteModalState';
+import { getQuoteChannelLinks } from '../utils/quoteLinks';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function MinimalFooter() {
+  const { openQuoteModal } = useQuoteModal();
+  const quoteLinks = getQuoteChannelLinks();
   return (
     <footer className="border-t border-[var(--line)] bg-[var(--bg)] pt-16 sm:pt-20 pb-12 text-[var(--text-muted)] transition-colors duration-1000 ease-luxury overflow-hidden">
       <motion.div
@@ -25,11 +30,11 @@ export default function MinimalFooter() {
               />
             </Link>
             <p className="text-xs text-[var(--text-muted)] max-w-sm font-light leading-relaxed">
-              Master countertop fabricators and direct stone importers in Harvey, Louisiana.
+              Master countertop fabricators in Harvey, Louisiana with products sourced from all over the world.
               Crafting bookmatched waterfall islands, full-height slab walls, and stone sanctuaries.
             </p>
             <span className="text-xs text-[var(--accent)] tracking-widest block font-medium">
-              18 Years in Business · Marble, Granite, Quartz &amp; Quartzite
+              Over 31 Years of Experience · Products Sourced From All Over the World
             </span>
           </div>
 
@@ -40,8 +45,8 @@ export default function MinimalFooter() {
             </span>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/brazil" className="text-[var(--accent)] font-medium hover:underline inline-flex items-center gap-1">
-                  Brazil Provenance ★
+                <Link to="/worldwide" className="text-[var(--accent)] font-medium hover:underline inline-flex items-center gap-1">
+                  Worldwide ★
                 </Link>
               </li>
               <li>
@@ -56,7 +61,7 @@ export default function MinimalFooter() {
               </li>
               <li>
                 <Link to="/portfolio" className="hover:text-[var(--text)] transition-colors">
-                  125-Piece Portfolio
+                  Project Portfolio
                 </Link>
               </li>
               <li>
@@ -109,14 +114,48 @@ export default function MinimalFooter() {
               Direct Desk
             </span>
             <p>
+              <span className="text-[var(--text-muted)]">Office: </span>
               <a
-                href="tel:+15047237898"
-                className="text-[var(--text)] font-medium hover:text-[var(--accent)] transition-colors text-base"
+                href={`tel:${COMPANY_INFO.officePhoneRaw}`}
+                className="text-[var(--text)] font-medium hover:text-[var(--accent)] transition-colors"
               >
-                (504) 723-7898
+                {COMPANY_INFO.officePhone}
               </a>
             </p>
-            <p>estimating@kingsmarbleandgranite.com</p>
+            <p>
+              <span className="text-[var(--text-muted)]">Cell: </span>
+              <a
+                href={`tel:${COMPANY_INFO.cellPhoneRaw}`}
+                className="text-[var(--text)] font-medium hover:text-[var(--accent)] transition-colors"
+              >
+                {COMPANY_INFO.cellPhone}
+              </a>
+            </p>
+            <p>
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                className="hover:text-[var(--accent)] transition-colors"
+              >
+                {COMPANY_INFO.email}
+              </a>
+            </p>
+            <p className="flex items-center gap-3 pt-0.5">
+              <a
+                href={quoteLinks.smsHref}
+                className="text-[var(--accent)] hover:underline font-medium"
+              >
+                SMS
+              </a>
+              <span className="opacity-30">·</span>
+              <a
+                href={quoteLinks.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] hover:underline font-medium"
+              >
+                WhatsApp (Personal) ↗
+              </a>
+            </p>
             <p className="pt-1">
               <a
                 href="https://www.instagram.com/kingmarble06?vrfl=ZWl4M2NuZTEzOGEw"
@@ -134,9 +173,13 @@ export default function MinimalFooter() {
               </a>
             </p>
             <div className="pt-3">
-              <Link to="/contact" className="btn-primary-luxury text-xs !py-2.5 !px-5">
-                Request Estimate →
-              </Link>
+              <button
+                type="button"
+                onClick={() => openQuoteModal()}
+                className="btn-primary-luxury text-xs !py-2.5 !px-5 cursor-pointer"
+              >
+                Get a Quote →
+              </button>
             </div>
           </div>
         </div>

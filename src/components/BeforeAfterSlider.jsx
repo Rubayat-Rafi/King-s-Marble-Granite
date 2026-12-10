@@ -42,7 +42,7 @@ export default function BeforeAfterSlider() {
           </h3>
         </div>
         <p className="text-xs text-[var(--text-muted)] max-w-sm font-light">
-          Drag the center divider to inspect the transformation from a raw Carrara slab lot into our precision 45° vein-matched waterfall island.
+          Drag the center divider to inspect the transformation from a raw natural stone slab lot into our precision 45° vein-matched waterfall island.
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export default function BeforeAfterSlider() {
           style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
         >
           <img
-            src="/King’s Social Media/fireplace-install-calacatta-wall-01.webp"
+            src="/King’s Social Media/kitchen-install-panda-marble-island-01.webp"
             alt="In-Progress Stone Cladding & Framing"
             className="w-full h-full object-cover"
           />

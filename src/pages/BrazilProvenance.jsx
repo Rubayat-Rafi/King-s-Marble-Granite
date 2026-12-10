@@ -2,27 +2,29 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStoneTheme } from '../context/StoneThemeContext';
+import { useQuoteModal } from '../context/quoteModalState';
+import { COMPANY_INFO } from '../data/content';
 
-// Verified, visually analyzed photographic documentation from Brazil and New Orleans
-const BRAZIL_QUARRY_EXPEDITION_MEDIA = [
+// Verified photographic documentation from worldwide quarry sourcing and New Orleans exhibitions
+const WORLDWIDE_QUARRY_MEDIA = [
   {
     id: 1,
     src: '/brazil/owner-quarry-summit.webp',
-    title: 'Co-Founder at the Mountain Quarry Summit',
-    location: 'Espírito Santo / Minas Gerais, Brazil',
+    title: 'Musa at the Mountain Quarry Summit',
+    location: 'International Quarry Expedition',
     category: 'Quarry Expedition',
-    caption: 'King’s Marble & Granite co-founder standing at the sheer mountain rim overlooking the massive open-pit extraction crater. Behind him, terracotta clay caps millions of years of white quartzite and crystalline marble bedrock plunging hundreds of feet below.',
-    tag: 'Founder On-Site Expedition',
+    caption: 'King’s Marble & Granite co-founder Musa standing at the sheer mountain rim overlooking an open-pit stone extraction crater, auditing crystalline marble and quartzite strata before block selection.',
+    tag: 'Co-Founder On-Site Selection',
     details: 'Raw Mountain Bedrock · High-Elevation Quarry Crest',
-    lotCode: 'EXPEDITION-BR-01'
+    lotCode: 'WORLDWIDE-EXPEDITION-01'
   },
   {
     id: 2,
     src: '/brazil/owner-monolith-blocks.webp',
     title: 'Hand-Tagging Giant Monolith Blocks',
-    location: 'Quarry Reserve & Gang-Saw Yard, Brazil',
+    location: 'Worldwide Quarry Reserve & Gang-Saw Yard',
     category: 'Block Selection',
-    caption: 'Directly inspecting multi-ton monolithic stone blocks fresh off the diamond-wire excavation benches. Each block is audited for solid crystal density, tagged with lot codes ("5957"), and reserved exclusively for King’s Marble & Granite before shipping to the Gulf Coast.',
+    caption: 'Directly inspecting multi-ton monolithic stone blocks fresh off diamond-wire excavation benches. Each block is audited for solid crystal density, tagged with lot codes ("5957"), and reserved exclusively for King’s Marble & Granite.',
     tag: 'First-Choice Monolith Reserve',
     details: 'Calibrated Mega-Blocks · Stamped Lot #5957',
     lotCode: 'RESERVE-LOT-5957'
@@ -31,9 +33,9 @@ const BRAZIL_QUARRY_EXPEDITION_MEDIA = [
     id: 3,
     src: '/brazil/brazil-quarry-landscape.webp',
     title: 'Active Quarry Amphitheater & Derrick Crane',
-    location: 'Cachoeiro de Itapemirim, Brazil',
+    location: 'International Quarry Basin',
     category: 'Extraction Site',
-    caption: 'Expansive panoramic landscape of the stepped open-pit quarry basin. A heavy-duty derrick crane hoists squared monolithic blocks along the stepped bedrock tiers, framed by lush tropical green mountain topography.',
+    caption: 'Expansive panoramic landscape of a stepped open-pit quarry basin. A heavy-duty derrick crane hoists squared monolithic blocks along the stepped bedrock tiers.',
     tag: 'Active Geological Extraction',
     details: 'Stepped Bench Quarrying · 30+ Meter Vertical Faces',
     lotCode: 'QUARRY-PIT-SECTOR-A'
@@ -42,9 +44,9 @@ const BRAZIL_QUARRY_EXPEDITION_MEDIA = [
     id: 4,
     src: '/brazil/quarry-basin-blocks.webp',
     title: 'Numbered Sequential Blocks in the Basin',
-    location: 'Espírito Santo, Brazil',
+    location: 'Worldwide Quarry Basin',
     category: 'Sequential Slices',
-    caption: 'High-angle perspective of precision-cut rectangular quartzite and marble blocks staged in the quarry basin. Each block is numbered sequentially with red stencils so that consecutive sister slabs retain flawless continuous vein flow when sliced.',
+    caption: 'High-angle perspective of precision-cut rectangular quartzite and marble blocks staged in the quarry basin. Each block is numbered sequentially so consecutive sister slabs retain flawless continuous vein flow when sliced.',
     tag: 'Sequential Lot Coding',
     details: 'Sequential Bookmatch Parcels · Diamond Wire Sawn',
     lotCode: 'LOT-BUNDLE-SERIES-B'
@@ -53,22 +55,22 @@ const BRAZIL_QUARRY_EXPEDITION_MEDIA = [
     id: 5,
     src: '/brazil/tiered-bedrock-cliffs.webp',
     title: 'Sunlit Diamond-Wire Stepped Cut Face',
-    location: 'Minas Gerais, Brazil',
+    location: 'International Stone Quarry',
     category: 'Geological Strata',
-    caption: 'Golden afternoon sunlight illuminating the vertical bedrock tiers and clean perpendicular diamond-wire cuts. Zero explosives are used, preserving the natural quartz crystal lattice without hidden shock fractures.',
+    caption: 'Golden afternoon sunlight illuminating vertical bedrock tiers and clean perpendicular diamond-wire cuts. Zero explosives are used, preserving the natural crystal lattice without hidden shock fractures.',
     tag: 'Wire-Saw Precision Cleavage',
-    details: 'Pure Quartzite Strata · Zero Explosive Fractures',
+    details: 'Pure Natural Strata · Zero Explosive Fractures',
     lotCode: 'GEOLOGICAL-STRATA-05'
   },
   {
     id: 6,
     src: '/brazil/quarry-cleavage-rigging.webp',
     title: 'Heavy Bedrock Cleavage & Crane Hoisting Rig',
-    location: 'Brazil Mountain Extraction Pit',
+    location: 'Mountain Quarry Extraction Pit',
     category: 'Heavy Rigging',
-    caption: 'Close detail of the sheer vertical cleavage line and heavy steel derrick cables used to safely hoist massive 25-ton monolithic blocks away from the mountain face into the transport staging yard.',
+    caption: 'Close detail of the sheer vertical cleavage line and heavy steel derrick cables used to safely hoist massive 25-ton monolithic blocks away from the mountain face for international transport to Harvey, Louisiana.',
     tag: 'Heavy Hoisting & Transport',
-    details: '25-Ton Monolith Rigging · Transatlantic Prep',
+    details: '25-Ton Monolith Rigging · Worldwide Prep',
     lotCode: 'RIGGING-LINE-ALPHA'
   }
 ];
@@ -76,36 +78,37 @@ const BRAZIL_QUARRY_EXPEDITION_MEDIA = [
 const SUPERDOME_EXHIBITION_MEDIA = [
   {
     id: 7,
-    src: '/brazil/superdome-founders-column.webp',
-    title: 'Co-Founders Hussein & Musa at the Superdome',
+    src: '/brazil/superdome-founder-solo.webp',
+    title: 'Musa · Hand-Carved Marble Column & Kings Crown',
     location: 'Mercedes-Benz Superdome · New Orleans, Louisiana',
-    category: 'Master Exhibition',
-    caption: 'Co-founders Hussein & Musa standing proudly beside their signature hand-carved solid marble fluted column, crowned by a bespoke hand-sculpted marble "KINGS" crown sculpture at the premier New Orleans Home & Architecture Expo in the Mercedes-Benz Superdome. Full-height bookmatched Brazilian quartzite slabs line the A-frames behind them.',
-    tag: 'Hussein & Musa · Superdome Showcase',
-    details: 'Custom Hand-Carved Marble Column & Crown Sculpture',
-    event: 'New Orleans Home & Architecture Expo · Mercedes-Benz Superdome'
+    category: 'Classical Stone Masonry',
+    caption: 'Co-founder Musa standing beside our monumental fluted classical column and custom marble "KINGS" crown sculpture — demonstrating our complete craft from sourcing stone worldwide to hand-carving architectural masterpieces in Louisiana.',
+    tag: 'Musa · Superdome Showcase',
+    details: 'Solid Natural Marble · Fluted Classical Column',
+    event: 'Mercedes-Benz Superdome Exhibition Booth'
   },
   {
     id: 8,
-    src: '/brazil/superdome-founder-solo.webp',
-    title: 'Classical Stone Masonry: Hand-Carved Marble Pillar',
+    src: '/brazil/superdome-founders-column.webp',
+    title: 'Co-Founders Hussain & Musa at the Superdome',
     location: 'Mercedes-Benz Superdome · New Orleans, Louisiana',
-    category: 'Classical Stone Masonry',
-    caption: 'Beside the monumental fluted classical column and custom marble crown logo. This masterpiece demonstrates the complete lifecycle of our craft: from hand-selecting raw stone in Brazilian quarries to hand-carving classical architectural monuments in Louisiana.',
-    tag: 'Architectural Stone Craftsmanship',
-    details: 'Solid Natural Marble · Fluted Classical Column',
-    event: 'Mercedes-Benz Superdome Exhibition Booth'
+    category: 'Master Exhibition',
+    caption: 'Co-founders Hussain & Musa standing proudly beside their signature hand-carved solid marble fluted column and "KINGS" crown sculpture alongside full-height bookmatched slabs sourced from all over the world at the New Orleans Home & Architecture Expo.',
+    tag: 'Hussain & Musa · Superdome Showcase',
+    details: 'Custom Hand-Carved Marble Column & Crown Sculpture',
+    event: 'New Orleans Home & Architecture Expo · Mercedes-Benz Superdome'
   }
 ];
 
-// 4 authentic video recordings from the owners' Brazil quarry expeditions
-const BRAZIL_QUARRY_VIDEO_REELS = [
+// Silent video recordings from international stone quarry expeditions
+// TODO: Replace/add the shared video file in public/ once uploaded
+const WORLDWIDE_VIDEO_REELS = [
   {
     id: 'reel-1',
     reelNumber: '01',
     title: 'Quarry Basin & Stone Block Reserve',
     duration: '1:11',
-    location: 'Open-Pit Quarry Basin, Brazil',
+    location: 'International Open-Pit Quarry Basin',
     category: 'Quarry Overview',
     tag: 'Quarry Basin',
     description: 'Walk-through overlooking the stepped quarry basin and freshly cut stone blocks staged on the quarry floor.',
@@ -118,10 +121,10 @@ const BRAZIL_QUARRY_VIDEO_REELS = [
     reelNumber: '02',
     title: 'Mountain Quarry Amphitheater',
     duration: '0:33',
-    location: 'Mountain Quarry, Brazil',
+    location: 'International Mountain Quarry',
     category: 'Extraction Site',
     tag: 'Mountain Rim',
-    description: 'Panoramic view across the open-pit mountain quarry wall and extraction benches in Brazil.',
+    description: 'Panoramic view across the open-pit mountain quarry wall and extraction benches.',
     mp4: '/brazil/quarry-reel-3.mp4',
     webm: '/brazil/quarry-reel-3.webm',
     poster: '/brazil/quarry-reel-3-thumb.webp'
@@ -129,9 +132,9 @@ const BRAZIL_QUARRY_VIDEO_REELS = [
   {
     id: 'reel-3',
     reelNumber: '03',
-    title: 'At the Quarry Summit in Brazil',
+    title: 'At the Mountain Quarry Summit',
     duration: '0:05',
-    location: 'Quarry Summit, Brazil',
+    location: 'International Quarry Summit',
     category: 'On-Site Visit',
     tag: 'Founder Visit',
     description: 'Standing at the mountain quarry crest overlooking the stone extraction pit.',
@@ -142,12 +145,12 @@ const BRAZIL_QUARRY_VIDEO_REELS = [
   {
     id: 'reel-4',
     reelNumber: '04',
-    title: 'Walking the Brazil Quarry Floor',
+    title: 'Walking the Quarry Floor',
     duration: '2:35',
-    location: 'Active Quarry Floor, Brazil',
+    location: 'Active Quarry Floor',
     category: 'Quarry Inspection',
     tag: 'Full Walkthrough',
-    description: 'Walking across the active quarry floor during our sourcing visit in Brazil to inspect stone blocks.',
+    description: 'Walking across the active quarry floor during our international sourcing visit to inspect raw stone blocks.',
     mp4: '/brazil/quarry-reel-5.mp4',
     webm: '/brazil/quarry-reel-5.webm',
     poster: '/brazil/quarry-reel-5-thumb.webp'
@@ -156,18 +159,20 @@ const BRAZIL_QUARRY_VIDEO_REELS = [
 
 export default function BrazilProvenance() {
   const { activeStone } = useStoneTheme();
+  const { openQuoteModal } = useQuoteModal();
   const [selectedImage, setSelectedImage] = useState(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
 
-  // 5-Reel Interactive Quarry Cinema Archive state
+  // Silent Quarry Cinema Archive state
   const [activeReelIndex, setActiveReelIndex] = useState(0);
   const cinemaVideoRef = useRef(null);
 
   const handleSelectReel = (index) => {
     setActiveReelIndex(index);
     if (cinemaVideoRef.current) {
+      cinemaVideoRef.current.muted = true;
+      cinemaVideoRef.current.volume = 0;
       cinemaVideoRef.current.load();
       cinemaVideoRef.current
         .play()
@@ -179,6 +184,8 @@ export default function BrazilProvenance() {
 
   const toggleVideo = () => {
     if (!videoRef.current) return;
+    videoRef.current.muted = true;
+    videoRef.current.volume = 0;
     if (videoRef.current.paused) {
       videoRef.current
         .play()
@@ -190,17 +197,9 @@ export default function BrazilProvenance() {
     }
   };
 
-  const toggleMute = (e) => {
-    e.stopPropagation();
-    if (!videoRef.current) return;
-    const nextMuted = !videoRef.current.muted;
-    videoRef.current.muted = nextMuted;
-    setIsMuted(nextMuted);
-  };
-
   return (
     <div className="bg-[var(--bg)] text-[var(--text)] transition-colors duration-700 min-h-screen">
-      {/* ── 1. CINEMATIC HERO: BRAZIL TO HARVEY PROVENANCE ── */}
+      {/* ── 1. CINEMATIC HERO: WORLDWIDE STONE SOURCING ── */}
       <section className="relative pt-32 sm:pt-44 pb-24 sm:pb-32 bg-[#08080A] text-[#F4F2EE] border-b border-white/10 overflow-hidden">
         {/* Glow backdrop */}
         <div
@@ -210,46 +209,70 @@ export default function BrazilProvenance() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(250,181,2,0.06),transparent_70%)] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl space-y-6"
-          >
-            {/* Super-badge */}
-            <div className="inline-flex items-center gap-2.5 bg-white/5 border border-white/10 px-3.5 py-1.5 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: activeStone.accent }} />
-              <span className="text-xs uppercase tracking-[0.24em] text-white/80 font-medium">
-                Verified Provenance · From Brazilian Mountain Bedrock to Harvey, LA
-              </span>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-7 space-y-6"
+            >
+              {/* Super-badge */}
+              <div className="inline-flex items-center gap-2.5 bg-white/5 border border-white/10 px-3.5 py-1.5 backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: activeStone.accent }} />
+                <span className="text-xs uppercase tracking-[0.24em] text-white/80 font-medium">
+                  Worldwide Sourcing · Products Sourced From All Over the World
+                </span>
+              </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-light text-white tracking-[-0.02em] leading-[1.04]">
-              Hand-selected at the <br />
-              <span className="italic font-normal" style={{ color: activeStone.accent }}>
-                Brazilian mountain face.
-              </span>
-            </h1>
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-light text-white tracking-[-0.02em] leading-[1.04]">
+                Hand-selected from <br />
+                <span className="italic font-normal" style={{ color: activeStone.accent }}>
+                  quarries all over the world.
+                </span>
+              </h1>
 
-            <p className="text-base sm:text-lg text-[#DDD8CF] max-w-2xl font-light leading-relaxed">
-              Founded by Hussein &amp; Musa, King’s Marble &amp; Granite has been in business for 18 years. We personally travel to stone quarries in Brazil to inspect raw blocks and select natural stone directly for our Harvey, Louisiana showroom.
-            </p>
+              <p className="text-base sm:text-lg text-[#DDD8CF] max-w-2xl font-light leading-relaxed">
+                Founded by Hussein &amp; Musa, King’s Marble &amp; Granite brings over 31 years of experience with Marble, Granite, Quartz &amp; Quartzite sourced from all over the world — hand-selecting exceptional natural stone directly for our Harvey, Louisiana showroom.
+              </p>
 
-            <div className="pt-4 flex flex-wrap items-center gap-4">
-              <a
-                href="#owner-journal"
-                className="inline-flex items-center gap-2 bg-[var(--accent)] text-black text-xs uppercase tracking-[0.16em] font-medium px-6 py-3.5 hover:bg-white transition-colors duration-300 shadow-lg shadow-[var(--accent)]/10"
-              >
-                Read The Owner&apos;s Story ↓
-              </a>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 border border-white/20 text-white text-xs uppercase tracking-[0.16em] font-medium px-6 py-3.5 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-300 backdrop-blur-sm"
-              >
-                Reserve Slabs in Harvey Yard →
-              </Link>
-            </div>
-          </motion.div>
+              <div className="pt-4 flex flex-wrap items-center gap-4">
+                <a
+                  href="#owner-journal"
+                  className="inline-flex items-center gap-2 bg-[var(--accent)] text-black text-xs uppercase tracking-[0.16em] font-medium px-6 py-3.5 hover:bg-white transition-colors duration-300 shadow-lg shadow-[var(--accent)]/10"
+                >
+                  Read Our Sourcing Story ↓
+                </a>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 border border-white/20 text-white text-xs uppercase tracking-[0.16em] font-medium px-6 py-3.5 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-300 backdrop-blur-sm"
+                >
+                  Reserve Slabs in Harvey Yard →
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Musa's Photo at the Top */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-5"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden border border-white/15 bg-[#111114] shadow-2xl">
+                <img
+                  src="/brazil/owner-quarry-summit.webp"
+                  alt="Musa — Co-Founder of King's Marble & Granite"
+                  className="w-full h-full object-cover object-top"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-[var(--accent)] font-semibold block">
+                    Co-Founder · Worldwide Quarry Selection
+                  </span>
+                  <p className="font-display text-2xl text-white font-light">Musa</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -271,28 +294,28 @@ export default function BrazilProvenance() {
               </div>
 
               <h2 className="font-display text-3xl sm:text-5xl font-light text-[var(--text)] leading-tight">
-                &ldquo;Why we cross oceans to stand on the Brazilian quarry floor.&rdquo;
+                &ldquo;Why we source stone directly from premier quarries all over the world.&rdquo;
               </h2>
 
               <div className="space-y-4 text-base sm:text-lg text-[var(--text-muted)] font-light leading-relaxed">
                 <p>
-                  Most countertop shops buy whatever surplus inventory a commercial wholesale distributor happens to ship to their regional warehouse. That means homeowners end up with stone that was picked over multiple times—often concealing micro-fissures, brittle quartz pockets, or weak veins patched with colored epoxy resin.
+                  Most countertop shops buy whatever surplus inventory a regional wholesaler happens to ship. That often leaves homeowners with picked-over lots concealing micro-fissures, brittle pockets, or heavy resin patches.
                 </p>
                 <p className="text-[var(--text)] font-normal italic border-l-2 border-[var(--accent)] pl-5 py-2 my-4">
-                  &ldquo;We refuse to deliver compromises to our clients in New Orleans and the Gulf Coast. When a homeowner invests in a monumental kitchen island or a bookmatched fireplace, they deserve geological perfection. That is why we personally fly to Espírito Santo and Minas Gerais in Brazil.&rdquo;
+                  &ldquo;We refuse to compromise for our clients in New Orleans and across the Gulf Coast. With over 31 years of experience, we source premier Marble, Granite, Quartz, and Quartzite from all over the world so every slab meets our exact standard.&rdquo;
                 </p>
                 <p>
-                  We hike the mountain quarry summits to witness the active rockface cuts. We walk the quarry floor under the Brazilian sun, touch the raw diamond-wire cleavage planes, and inspect whole stacked blocks like Lot #5957 before they ever touch a container ship. When you choose a slab from King’s Marble &amp; Granite, you know that stone was personally inspected, tagged, and delivered to Harvey with authentic provenance.
+                  From inspecting raw blocks at international quarry summits to auditing sequential cuts like Lot #5957 before they ship to Louisiana, every slab in our Harvey showroom is chosen for authentic mineral quality, natural beauty, and lasting structural integrity.
                 </p>
               </div>
 
-              {/* Owner Signature Block with Authentic Brazil Photo Avatar */}
+              {/* Owner Signature Block (Musa's Photo) */}
               <div className="pt-6 border-t border-[var(--line)] flex items-center gap-5">
                 <div className="w-14 h-14 rounded-full border-2 border-[var(--accent)] overflow-hidden shrink-0 shadow-md">
                   <img
-                    src="/brazil/owner-quarry-summit.webp"
-                    alt="Hussein & Musa · King's Marble Founders"
-                    className="w-full h-full object-cover"
+                    src="/brazil/superdome-founder-solo.webp"
+                    alt="Musa · Co-Founder of King's Marble & Granite"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div>
@@ -303,13 +326,13 @@ export default function BrazilProvenance() {
                     Co-Founders &amp; Master Curators · King&apos;s Marble &amp; Granite
                   </p>
                   <p className="text-[11px] text-[var(--text-muted)] font-light mt-0.5">
-                    Harvey, Louisiana · On-Site Quarry Sourcing Expeditions
+                    Harvey, Louisiana · Products Sourced From All Over the World
                   </p>
                 </div>
               </div>
             </motion.div>
 
-            {/* Right: Featured Owner Video & Authentic Quarry Footage */}
+            {/* Right: Featured Silent Quarry Video (Mute/Sound Completely Removed) */}
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -317,7 +340,7 @@ export default function BrazilProvenance() {
               transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5 space-y-6"
             >
-              {/* Luxury Video Reel Component */}
+              {/* Silent Video Reel Component — TODO: Replace with new shared video file once added to public/ */}
               <div
                 onClick={toggleVideo}
                 className="relative bg-[#0E0E10] border border-[var(--line)] overflow-hidden shadow-2xl group cursor-pointer"
@@ -327,11 +350,19 @@ export default function BrazilProvenance() {
                     ref={videoRef}
                     poster="/brazil/quarry-reel-4-thumb.webp"
                     loop
-                    muted={isMuted}
+                    muted
                     playsInline
                     preload="metadata"
-                    onPlay={() => setVideoPlaying(true)}
+                    onPlay={(e) => {
+                      e.currentTarget.muted = true;
+                      e.currentTarget.volume = 0;
+                      setVideoPlaying(true);
+                    }}
                     onPause={() => setVideoPlaying(false)}
+                    onVolumeChange={(e) => {
+                      e.currentTarget.muted = true;
+                      e.currentTarget.volume = 0;
+                    }}
                     className="w-full h-full object-cover brightness-95 contrast-105"
                   >
                     <source src="/brazil/quarry-reel-4.webm" type="video/webm" />
@@ -357,35 +388,16 @@ export default function BrazilProvenance() {
                       </svg>
                     )}
                   </div>
-
-                  {/* Audio Mute / Unmute Toggle Button */}
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
-                    className="absolute top-4 right-4 z-30 w-8 h-8 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[var(--accent)] hover:text-black transition-colors"
-                  >
-                    {isMuted ? (
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-                      </svg>
-                    ) : (
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                      </svg>
-                    )}
-                  </button>
                 </div>
               </div>
 
               {/* Informational Callout */}
               <div className="p-5 bg-[var(--surface)] border border-[var(--line)] text-left">
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--accent)] font-semibold block mb-1">
-                  Direct Quarry Sourcing
+                  Worldwide Stone Sourcing
                 </span>
                 <p className="text-xs text-[var(--text-muted)] font-light leading-relaxed">
-                  Hand-selected directly in Brazil and shipped to our Harvey, Louisiana showroom.
+                  Products sourced from all over the world — hand-selected and delivered to our Harvey, Louisiana showroom.
                 </p>
               </div>
             </motion.div>
@@ -393,29 +405,29 @@ export default function BrazilProvenance() {
         </div>
       </section>
 
-      {/* ── 3. VISUALLY ANALYZED PHOTO GALLERY: BRAZIL EXPEDITIONS ── */}
+      {/* ── 3. VISUALLY ANALYZED PHOTO GALLERY: WORLDWIDE QUARRIES ── */}
       <section className="py-24 sm:py-32 bg-[var(--surface)] border-b border-[var(--line)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
           {/* Header */}
           <div className="max-w-3xl mb-16 space-y-4">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[var(--accent)] font-medium">
-              <span>Section 01 · Geological Origin</span>
+              <span>Section 01 · Worldwide Quarry Selection</span>
               <span className="w-8 h-px bg-[var(--accent)]" />
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-light text-[var(--text)] leading-tight">
-              At the Quarry Source in Brazil. <br />
+              Selected Directly at the Source. <br />
               <span className="italic font-normal" style={{ color: activeStone.accent }}>
-                Every photograph authenticated by the owner.
+                Sourced from all over the world.
               </span>
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-muted)] font-light leading-relaxed">
-              Examine verified photographic documentation from the owner’s sourcing expeditions across the mountain quarries of Espírito Santo and Minas Gerais. Click any photograph to view the complete visual inspection details.
+              Examine verified photographic documentation from our worldwide quarry sourcing and block selection process. Click any photograph to inspect full details.
             </p>
           </div>
 
           {/* Photo Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {BRAZIL_QUARRY_EXPEDITION_MEDIA.map((item, index) => (
+            {WORLDWIDE_QUARRY_MEDIA.map((item, index) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 30 }}
@@ -439,7 +451,7 @@ export default function BrazilProvenance() {
         </div>
       </section>
 
-      {/* ── 4. CHAPTER TWO: FROM BRAZIL QUARRIES TO THE MERCEDES-BENZ SUPERDOME SHOWCASE ── */}
+      {/* ── 4. CHAPTER TWO: FROM WORLDWIDE QUARRIES TO THE MERCEDES-BENZ SUPERDOME SHOWCASE ── */}
       <section className="py-24 sm:py-32 border-b border-[var(--line)] bg-[#0B0B0C] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
           {/* Header */}
@@ -449,13 +461,13 @@ export default function BrazilProvenance() {
               <span className="w-8 h-px bg-[var(--accent)]" />
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-light text-white leading-tight">
-              From Brazilian Bedrock to the Superdome. <br />
+              From Worldwide Quarries to the Superdome. <br />
               <span className="italic font-normal" style={{ color: activeStone.accent }}>
                 Master marble craftsmanship exhibited in New Orleans.
               </span>
             </h2>
             <p className="text-sm sm:text-base text-[#DDD8CF] font-light leading-relaxed">
-              Once these monolithic blocks arrive in Louisiana, our master stone fabricators transform them into monumental architectural works. Below: King’s Marble &amp; Granite founders exhibiting their bespoke hand-carved solid marble fluted column and &ldquo;KINGS&rdquo; crown sculpture alongside direct-imported Brazilian quartzite slabs inside the Mercedes-Benz Superdome at the New Orleans Home &amp; Architecture Expo.
+              Once these blocks arrive in Louisiana from quarries all over the world, our master fabricators transform them into architectural centerpieces. Below: King’s Marble &amp; Granite founders exhibiting their bespoke hand-carved solid marble fluted column and &ldquo;KINGS&rdquo; crown sculpture inside the Mercedes-Benz Superdome at the New Orleans Home &amp; Architecture Expo.
             </p>
           </div>
 
@@ -561,12 +573,17 @@ export default function BrazilProvenance() {
                   </div>
 
                   <div className="pt-6 border-t border-white/10">
-                    <Link
-                      to="/contact"
-                      className="w-full text-center block bg-[var(--accent)] text-black text-xs uppercase tracking-widest font-semibold py-3 px-4 hover:bg-white transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const lotTitle = selectedImage.title;
+                        setSelectedImage(null);
+                        openQuoteModal(lotTitle);
+                      }}
+                      className="w-full text-center block bg-[var(--accent)] text-black text-xs uppercase tracking-widest font-semibold py-3 px-4 hover:bg-white transition-colors cursor-pointer"
                     >
-                      Inquire About This Stone Lot →
-                    </Link>
+                      Get a Quote →
+                    </button>
                   </div>
                 </div>
               </div>
@@ -575,20 +592,20 @@ export default function BrazilProvenance() {
         )}
       </AnimatePresence>
 
-      {/* ── 6. QUARRY VIDEO ARCHIVE: 4 VERIFIED BRAZIL REELS ── */}
+      {/* ── 6. SILENT QUARRY VIDEO ARCHIVE ── */}
       <section className="py-20 sm:py-28 border-b border-[var(--line)] bg-[#0A0A0C] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className="max-w-3xl mb-12 space-y-4 text-left">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[var(--accent)] font-medium">
-              <span>Brazil Quarry Video Archive · 4 Videos</span>
+              <span>Worldwide Quarry Video Archive · 4 Videos</span>
               <span className="w-8 h-px bg-[var(--accent)]" />
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-light text-white leading-tight">
-              Inside our Brazil quarry visits.
+              Inside our worldwide quarry visits.
             </h2>
             <p className="text-sm sm:text-base text-[#DDD8CF] font-light leading-relaxed">
-              Video recordings from Hussein &amp; Musa&apos;s sourcing visits to stone quarries in Brazil. Select any video below to watch.
+              Silent behind-the-scenes video highlights from Hussein &amp; Musa&apos;s international sourcing visits. Select any video below to watch.
             </p>
           </div>
 
@@ -599,25 +616,34 @@ export default function BrazilProvenance() {
               <div className="relative aspect-video bg-black overflow-hidden group">
                 <video
                   ref={cinemaVideoRef}
-                  key={BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].id}
-                  poster={BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].poster}
+                  key={WORLDWIDE_VIDEO_REELS[activeReelIndex].id}
+                  poster={WORLDWIDE_VIDEO_REELS[activeReelIndex].poster}
                   controls
+                  muted
                   playsInline
                   preload="metadata"
+                  onPlay={(e) => {
+                    e.currentTarget.muted = true;
+                    e.currentTarget.volume = 0;
+                  }}
+                  onVolumeChange={(e) => {
+                    e.currentTarget.muted = true;
+                    e.currentTarget.volume = 0;
+                  }}
                   className="w-full h-full object-cover"
                 >
-                  <source src={BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].webm} type="video/webm" />
-                  <source src={BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].mp4} type="video/mp4" />
+                  <source src={WORLDWIDE_VIDEO_REELS[activeReelIndex].webm} type="video/webm" />
+                  <source src={WORLDWIDE_VIDEO_REELS[activeReelIndex].mp4} type="video/mp4" />
                   Your browser does not support HTML5 video playback.
                 </video>
 
                 {/* Badges on video screen */}
                 <div className="absolute top-4 left-4 z-10 pointer-events-none flex items-center gap-2 bg-black/80 backdrop-blur-md px-3 py-1.5 border border-white/15 text-[11px] uppercase tracking-wider text-white">
-                  <span>Video {BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].reelNumber} of 04 · {BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].duration}</span>
+                  <span>Video {WORLDWIDE_VIDEO_REELS[activeReelIndex].reelNumber} of 04 · {WORLDWIDE_VIDEO_REELS[activeReelIndex].duration}</span>
                 </div>
 
                 <div className="absolute top-4 right-4 z-10 pointer-events-none bg-black/80 backdrop-blur-md px-3 py-1.5 border border-white/15 text-[11px] uppercase tracking-wider text-[var(--accent)] font-mono">
-                  {BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].tag}
+                  {WORLDWIDE_VIDEO_REELS[activeReelIndex].tag}
                 </div>
               </div>
 
@@ -625,17 +651,17 @@ export default function BrazilProvenance() {
               <div className="p-6 text-left space-y-3 bg-[#111115]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs uppercase tracking-widest text-[var(--accent)] font-medium">
-                    📍 {BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].location}
+                    📍 {WORLDWIDE_VIDEO_REELS[activeReelIndex].location}
                   </span>
                   <span className="text-[11px] font-mono text-white/50 bg-white/5 px-2.5 py-1 border border-white/10">
-                    Dual Formats: WebM + H.264 Universal
+                    Silent Quarry Visual
                   </span>
                 </div>
                 <h3 className="font-display text-2xl text-white font-light">
-                  {BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].title}
+                  {WORLDWIDE_VIDEO_REELS[activeReelIndex].title}
                 </h3>
                 <p className="text-sm text-[#DDD8CF] font-light leading-relaxed">
-                  {BRAZIL_QUARRY_VIDEO_REELS[activeReelIndex].description}
+                  {WORLDWIDE_VIDEO_REELS[activeReelIndex].description}
                 </p>
               </div>
             </div>
@@ -652,7 +678,7 @@ export default function BrazilProvenance() {
               </div>
 
               <div className="space-y-2.5">
-                {BRAZIL_QUARRY_VIDEO_REELS.map((reel, idx) => {
+                {WORLDWIDE_VIDEO_REELS.map((reel, idx) => {
                   const isActive = idx === activeReelIndex;
                   return (
                     <button
@@ -745,32 +771,39 @@ export default function BrazilProvenance() {
           </span>
 
           <h2 className="font-display text-4xl sm:text-6xl font-light text-white tracking-[-0.02em] leading-tight">
-            Walk our Brazil slab reserve <br />
+            Walk our worldwide slab reserve <br />
             <span className="italic font-normal" style={{ color: activeStone.accent }}>
               in person at our Harvey atelier.
             </span>
           </h2>
 
           <p className="text-sm sm:text-base text-[#DDD8CF] max-w-2xl mx-auto font-light leading-relaxed">
-            Touch genuine Brazilian quartzite monoliths tagged by our owner. Tour our indoor slab yard at 1848 Industrial Blvd or reserve an entire sequential block for your architectural project.
+            Explore genuine natural stone slabs sourced from all over the world. Tour our indoor showroom at 1848 Industrial Blvd in Harvey, Louisiana or request a custom quote today.
           </p>
 
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-5">
-            <a
-              href="tel:5047237898"
-              className="bg-[var(--accent)] text-black font-semibold text-xs uppercase tracking-[0.18em] px-8 py-4 hover:bg-white transition-colors duration-300 shadow-xl shadow-[var(--accent)]/15"
+          <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => openQuoteModal('Worldwide Stone Selection')}
+              className="bg-[var(--accent)] text-black font-semibold text-xs uppercase tracking-[0.18em] px-8 py-4 hover:bg-white transition-colors duration-300 shadow-xl shadow-[var(--accent)]/15 cursor-pointer"
             >
-              Call Curator: (504) 723-7898
-            </a>
-            <Link
-              to="/contact"
+              Get a Quote
+            </button>
+            <a
+              href={`tel:${COMPANY_INFO.officePhoneRaw}`}
               className="border border-white/20 text-white font-semibold text-xs uppercase tracking-[0.18em] px-8 py-4 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-300"
             >
-              Schedule Private Viewing →
-            </Link>
+              Office: {COMPANY_INFO.officePhone}
+            </a>
+            <a
+              href={`tel:${COMPANY_INFO.cellPhoneRaw}`}
+              className="border border-white/20 text-white font-semibold text-xs uppercase tracking-[0.18em] px-8 py-4 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-300"
+            >
+              Cell: {COMPANY_INFO.cellPhone}
+            </a>
           </div>
 
-          <div className="pt-8 text-xs text-white/50 flex flex-wrap justify-center items-center gap-6">
+          <div className="pt-8 text-xs text-white/50 flex flex-wrap justify-center items-center gap-4 sm:gap-6">
             <a
               href="https://maps.app.goo.gl/dkJQrof9kvrVG4mLA"
               target="_blank"
@@ -778,6 +811,13 @@ export default function BrazilProvenance() {
               className="hover:text-[var(--accent)] transition-colors underline underline-offset-4"
             >
               📍 1848 Industrial Blvd, Harvey, LA 70058 (Google Maps ↗)
+            </a>
+            <span>•</span>
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              className="hover:text-[var(--accent)] transition-colors underline underline-offset-4"
+            >
+              {COMPANY_INFO.email}
             </a>
             <span>•</span>
             <span>Mon – Sat: 8:00 AM – 5:00 PM</span>

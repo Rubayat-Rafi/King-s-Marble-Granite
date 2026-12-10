@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import ImageWithSkeleton from './ImageWithSkeleton';
+import { useQuoteModal } from '../context/quoteModalState';
 
 // Curated 8 asymmetric case studies accurately matching verified authentic photography
 const ASYMMETRIC_CASES = [
@@ -57,7 +58,7 @@ const ASYMMETRIC_CASES = [
     layout: 'col-span-12 lg:col-span-7',
     height: 'h-[440px] sm:h-[560px]',
     image: "/King’s Social Media/kitchen-fluted-oak-island-wolf-range-01.webp",
-    desc: 'Warm fluted vertical white oak island paired with diamond-hard Brazilian quartzite and full-height slab backsplash behind a Wolf range.',
+    desc: 'Warm fluted vertical white oak island paired with diamond-hard natural quartzite and full-height slab backsplash behind a Wolf range.',
     parallaxFactor: 16,
   },
   {
@@ -133,6 +134,7 @@ function CaseStudyCard({ project, onSelect, onHoverStart, onHoverEnd }) {
 }
 
 export default function AsymmetricProjects() {
+  const { openQuoteModal } = useQuoteModal();
   const [selectedProject, setSelectedProject] = useState(null);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [cursorHovering, setCursorHovering] = useState(false);
@@ -224,7 +226,7 @@ export default function AsymmetricProjects() {
             to="/portfolio"
             className="btn-primary-luxury shrink-0 text-xs"
           >
-            Explore Full 125+ Archive →
+            Explore Full Archive →
           </Link>
         </motion.div>
       </div>
@@ -295,9 +297,22 @@ export default function AsymmetricProjects() {
               onClick={(e) => e.stopPropagation()}
             >
               <span>Stone: <strong className="text-white">{selectedProject.stone}</strong> — {selectedProject.desc}</span>
-              <a href="tel:+15047237898" className="text-[var(--accent)] uppercase tracking-wider font-medium text-xs">
-                Call (504) 723-7898 to discuss similar execution →
-              </a>
+              <div className="flex items-center gap-4">
+                <a href="tel:+15043666680" className="text-white/80 hover:text-[var(--accent)] uppercase tracking-wider font-medium text-xs transition-colors">
+                  Office: (504) 366-6680
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const projectTitle = selectedProject.title;
+                    setSelectedProject(null);
+                    openQuoteModal(projectTitle);
+                  }}
+                  className="text-[var(--accent)] hover:text-white uppercase tracking-wider font-medium text-xs cursor-pointer transition-colors"
+                >
+                  Get a Quote →
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

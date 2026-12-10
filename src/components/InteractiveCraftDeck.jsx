@@ -5,9 +5,9 @@ import ImageWithSkeleton from './ImageWithSkeleton';
 
 const SHOWCASE_IMAGES = [
   { id: 1, src: "/King’s Social Media/bathroom-dressing-suite-white-island-01.webp", alt: "Bespoke Walk-In Dressing Suite Island Credenza" },
-  { id: 2, src: "/King’s Social Media/kitchen-starburst-chandeliers-barn-door-01.webp", alt: "Executive Kitchen Island with Twin Starburst Chandeliers" },
-  { id: 3, src: "/King’s Social Media/kitchen-fluted-dark-island-barstools-01.webp", alt: "Modern Chef Island with Fluted Dark Base & Commercial Appliances" },
-  { id: 4, src: "/King’s Social Media/commercial-wine-lounge-charcoal-bar-01.webp", alt: "Private Wine Lounge & Charcoal Quartzite Wet Bar" },
+  { id: 2, src: "/King’s Social Media/kitchen-high-ceiling-pendants-island-01.webp", alt: "Grand High-Ceiling Kitchen Island & Perimeter Suite" },
+  { id: 3, src: "/King’s Social Media/kitchen-patagonia-double-island-01.webp", alt: "Monumental Double-Island Exotic Quartzite Kitchen" },
+  { id: 4, src: "/King’s Social Media/commercial-oyster-bar-blue-led-01.webp", alt: "Illuminated Commercial Marble & LED Hospitality Bar" },
   { id: 5, src: "/King’s Social Media/bathroom-gold-leaf-integrated-sink-01.webp", alt: "Sculpted Integrated-Sink Powder Room Vanity" },
   { id: 6, src: "/King’s Social Media/commercial-illuminated-glass-wine-bar-01.webp", alt: "Illuminated Glass-Front Entertaining Bar & Wine Station" },
   { id: 7, src: "/King’s Social Media/kitchen-starburst-wolf-range-island-01.webp", alt: "Architectural White Quartzite Perimeter & Island Suite" },

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { STONES } from '../data/content';
+import { STONES, COMPANY_INFO } from '../data/content';
 import { useStoneTheme } from '../context/StoneThemeContext';
+import { getQuoteChannelLinks } from '../utils/quoteLinks';
 
 export default function Contact() {
   const { activeStone } = useStoneTheme();
@@ -11,9 +12,10 @@ export default function Contact() {
     phone: '',
     email: '',
     projectType: 'Kitchen Countertops & Island',
-    stonePreference: 'Calacatta Michelangelo',
+    stonePreference: STONES[0]?.name || 'Thassos Pure White',
     notes: '',
   });
+  const quoteLinks = getQuoteChannelLinks(formData);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -120,15 +122,28 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <span className="text-label text-xs text-[var(--text)] tracking-wider block mb-1">
+                  <span className="text-label text-xs text-[var(--text)] tracking-wider block mb-1.5">
                     Direct Contact
                   </span>
-                  <p className="text-lg font-light text-[var(--text)]">
-                    <a href="tel:+15047237898" className="hover:text-[var(--accent)] transition-colors">
-                      (504) 723-7898
-                    </a>
-                  </p>
-                  <p className="text-xs text-[var(--text-muted)] font-light">estimating@kingsmarbleandgranite.com</p>
+                  <div className="space-y-1 text-sm font-light text-[var(--text)]">
+                    <p>
+                      <span className="text-xs text-[var(--text-muted)] mr-1.5">Office:</span>
+                      <a href={`tel:${COMPANY_INFO.officePhoneRaw}`} className="hover:text-[var(--accent)] transition-colors font-medium">
+                        {COMPANY_INFO.officePhone}
+                      </a>
+                    </p>
+                    <p>
+                      <span className="text-xs text-[var(--text-muted)] mr-1.5">Cell:</span>
+                      <a href={`tel:${COMPANY_INFO.cellPhoneRaw}`} className="hover:text-[var(--accent)] transition-colors font-medium">
+                        {COMPANY_INFO.cellPhone}
+                      </a>
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)] pt-0.5">
+                      <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[var(--accent)] transition-colors">
+                        {COMPANY_INFO.email}
+                      </a>
+                    </p>
+                  </div>
                   <div className="pt-2">
                     <a
                       href="https://www.instagram.com/kingmarble06?vrfl=ZWl4M2NuZTEzOGEw"
@@ -181,20 +196,38 @@ export default function Contact() {
               className="col-span-12 lg:col-span-7 border border-[var(--line)] p-8 sm:p-12 bg-[var(--bg)] transition-colors duration-700"
             >
               {formSubmitted ? (
-                <div className="text-left py-12 space-y-4">
+                <div className="text-left py-8 space-y-5">
                   <span className="text-label text-xs text-[var(--accent)] tracking-widest block">
-                    Inquiry Transmitted
+                    Quote Request Ready
                   </span>
                   <h3 className="font-display text-3xl sm:text-4xl text-[var(--text)] font-light">
                     Thank you, {formData.name || 'Valued Client'}.
                   </h3>
                   <p className="text-sm text-[var(--text-muted)] font-light leading-relaxed max-w-lg">
-                    Your details have been routed directly to our senior estimating desk. A stone specialist will contact you at <strong className="text-[var(--text)]">{formData.phone}</strong> within 2 business hours.
+                    We will reach out to <strong className="text-[var(--text)]">{formData.phone}</strong> shortly. You can also send your project details right now through Call, Email, SMS, or WhatsApp:
                   </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs pt-1">
+                    <a href={quoteLinks.callOfficeHref} className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors">
+                      <span className="block font-semibold text-[var(--text)]">Call Office</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.officePhone}</span>
+                    </a>
+                    <a href={quoteLinks.emailHref} className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors">
+                      <span className="block font-semibold text-[var(--text)]">Email</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">kingmarble06</span>
+                    </a>
+                    <a href={quoteLinks.smsHref} className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors">
+                      <span className="block font-semibold text-[var(--text)]">SMS</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.cellPhone}</span>
+                    </a>
+                    <a href={quoteLinks.whatsappHref} target="_blank" rel="noopener noreferrer" className="px-3 py-2.5 border border-[var(--accent)]/60 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 text-center transition-colors">
+                      <span className="block font-semibold text-[var(--accent)]">WhatsApp</span>
+                      <span className="text-[10px] text-[var(--text)]">Personal</span>
+                    </a>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setFormSubmitted(false)}
-                    className="btn-primary-luxury text-xs mt-6 cursor-pointer"
+                    className="btn-primary-luxury text-xs mt-4 cursor-pointer"
                   >
                     Submit Another Inquiry
                   </button>
@@ -203,7 +236,7 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-6 text-left">
                   <div className="space-y-2">
                     <span className="text-label text-xs text-[var(--accent)] tracking-widest block">
-                      Direct Estimate Request
+                      Get a Quote · No Fixed Pricing
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-light text-[var(--text)]">
                       Request Consultation &amp; Quote
@@ -307,8 +340,47 @@ export default function Contact() {
                     type="submit"
                     className="btn-primary-luxury w-full text-xs !py-4 cursor-pointer"
                   >
-                    Submit Consultation Request →
+                    Get a Quote →
                   </button>
+
+                  {/* Direct 4-Channel Quote Bar */}
+                  <div className="pt-5 border-t border-[var(--line)] space-y-3">
+                    <span className="text-label text-[11px] text-[var(--accent)] tracking-widest block">
+                      Or Request a Quote Instantly Via
+                    </span>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                      <a
+                        href={quoteLinks.callOfficeHref}
+                        className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
+                      >
+                        <span className="block font-semibold text-[var(--text)]">Call Office</span>
+                        <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.officePhone}</span>
+                      </a>
+                      <a
+                        href={quoteLinks.emailHref}
+                        className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
+                      >
+                        <span className="block font-semibold text-[var(--text)]">Email</span>
+                        <span className="text-[10px] text-[var(--text-muted)]">kingmarble06</span>
+                      </a>
+                      <a
+                        href={quoteLinks.smsHref}
+                        className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
+                      >
+                        <span className="block font-semibold text-[var(--text)]">SMS</span>
+                        <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.cellPhone}</span>
+                      </a>
+                      <a
+                        href={quoteLinks.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-2.5 border border-[var(--accent)]/60 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 text-center transition-colors"
+                      >
+                        <span className="block font-semibold text-[var(--accent)]">WhatsApp</span>
+                        <span className="text-[10px] text-[var(--text)]">Personal</span>
+                      </a>
+                    </div>
+                  </div>
                 </form>
               )}
             </motion.div>

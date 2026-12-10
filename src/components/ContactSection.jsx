@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { COMPANY_INFO } from '../data/content';
+import { getQuoteChannelLinks } from '../utils/quoteLinks';
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -8,6 +10,8 @@ export default function ContactSection() {
     phone: '',
     projectType: 'Mitered Waterfall Kitchen Island',
   });
+
+  const links = getQuoteChannelLinks(formData);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -36,14 +40,21 @@ export default function ContactSection() {
 
             <p className="text-base text-[var(--text-muted)] font-light leading-relaxed">
               Every project begins with a conversation about light, flow, and stone species.
-              Reach our Harvey estimating desk directly at{' '}
+              Reach our Harvey office at{' '}
               <a
-                href="tel:+15047237898"
+                href={`tel:${COMPANY_INFO.officePhoneRaw}`}
                 className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4 font-medium"
               >
-                (504) 723-7898
+                {COMPANY_INFO.officePhone}
               </a>{' '}
-              or leave your project specifications for a same-day callback.
+              or cell at{' '}
+              <a
+                href={`tel:${COMPANY_INFO.cellPhoneRaw}`}
+                className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4 font-medium"
+              >
+                {COMPANY_INFO.cellPhone}
+              </a>
+              , or request a quote via Call, Email, SMS, or WhatsApp.
             </p>
 
             <div className="pt-6 border-t border-[var(--line)] space-y-3 text-xs text-[var(--text-muted)]">
@@ -59,9 +70,21 @@ export default function ContactSection() {
                 </a>
               </p>
               <p>
-                <strong className="text-[var(--text)] font-medium">Direct Line:</strong>{' '}
-                <a href="tel:+15047237898" className="hover:text-[var(--accent)] transition-colors font-medium">
-                  (504) 723-7898
+                <strong className="text-[var(--text)] font-medium">Office:</strong>{' '}
+                <a href={`tel:${COMPANY_INFO.officePhoneRaw}`} className="hover:text-[var(--accent)] transition-colors font-medium">
+                  {COMPANY_INFO.officePhone}
+                </a>
+              </p>
+              <p>
+                <strong className="text-[var(--text)] font-medium">Cell:</strong>{' '}
+                <a href={`tel:${COMPANY_INFO.cellPhoneRaw}`} className="hover:text-[var(--accent)] transition-colors font-medium">
+                  {COMPANY_INFO.cellPhone}
+                </a>
+              </p>
+              <p>
+                <strong className="text-[var(--text)] font-medium">Email:</strong>{' '}
+                <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[var(--accent)] transition-colors font-medium">
+                  {COMPANY_INFO.email}
                 </a>
               </p>
               <p>
@@ -179,8 +202,52 @@ export default function ContactSection() {
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                   className="btn-primary-luxury w-full py-4 text-xs tracking-[0.2em] cursor-pointer"
                 >
-                  Lock in Consultation &amp; Laser Measure →
+                  Request Consultation &amp; Quote →
                 </motion.button>
+
+                {/* Direct 4-Channel Get a Quote Strip */}
+                <div className="pt-6 border-t border-[var(--line)] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs uppercase tracking-[0.2em] text-[var(--accent)] font-medium">
+                      Get a Quote Directly
+                    </span>
+                    <span className="text-[11px] text-[var(--text-muted)]">
+                      Custom quoted · No fixed pricing
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                    <a
+                      href={links.callOfficeHref}
+                      className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
+                    >
+                      <span className="block font-semibold text-[var(--text)]">Call Office</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.officePhone}</span>
+                    </a>
+                    <a
+                      href={links.emailHref}
+                      className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
+                    >
+                      <span className="block font-semibold text-[var(--text)]">Email</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">kingmarble06</span>
+                    </a>
+                    <a
+                      href={links.smsHref}
+                      className="px-3 py-2.5 border border-[var(--line)] hover:border-[var(--accent)] text-center transition-colors"
+                    >
+                      <span className="block font-semibold text-[var(--text)]">SMS</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">{COMPANY_INFO.cellPhone}</span>
+                    </a>
+                    <a
+                      href={links.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-2.5 border border-[var(--accent)]/60 bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 text-center transition-colors"
+                    >
+                      <span className="block font-semibold text-[var(--accent)]">WhatsApp</span>
+                      <span className="text-[10px] text-[var(--text)]">Personal</span>
+                    </a>
+                  </div>
+                </div>
               </form>
             )}
           </motion.div>

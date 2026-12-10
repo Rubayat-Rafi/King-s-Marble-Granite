@@ -2,10 +2,12 @@ import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import Lenis from 'lenis';
 import { StoneThemeProvider } from '../context/StoneThemeContext';
+import { QuoteModalProvider } from '../context/QuoteModalContext';
 import Header from '../components/Header';
 import MinimalFooter from '../components/MinimalFooter';
 import ScrollControls from '../components/ScrollControls';
 import LogoPreloader from '../components/LogoPreloader';
+import GetAQuoteModal from '../components/GetAQuoteModal';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -47,28 +49,33 @@ export default function Layout() {
 
   return (
     <StoneThemeProvider>
-      {/* Short Luxury Logo Preloader (<1.6s) */}
-      <LogoPreloader />
+      <QuoteModalProvider>
+        {/* Short Luxury Logo Preloader (<1.6s) */}
+        <LogoPreloader />
 
-      <ScrollToTop />
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] relative flex flex-col justify-between overflow-x-clip w-full max-w-full">
-        {/* Subtle Organic Film Grain Layer */}
-        <div className="pointer-events-none fixed inset-0 z-40 opacity-[0.025] mix-blend-overlay bg-repeat bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
+        <ScrollToTop />
+        <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] relative flex flex-col justify-between overflow-x-clip w-full max-w-full">
+          {/* Subtle Organic Film Grain Layer */}
+          <div className="pointer-events-none fixed inset-0 z-40 opacity-[0.025] mix-blend-overlay bg-repeat bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
 
-        {/* Global Luxury Navigation */}
-        <Header />
+          {/* Global Luxury Navigation */}
+          <Header />
 
-        {/* Routed Page Content - Instant, Zero White Flash */}
-        <div className="flex-grow bg-[var(--bg)] w-full max-w-full overflow-x-clip">
-          <Outlet />
+          {/* Routed Page Content - Instant, Zero White Flash */}
+          <div className="flex-grow bg-[var(--bg)] w-full max-w-full overflow-x-clip">
+            <Outlet />
+          </div>
+
+          {/* Global Minimal Footer */}
+          <MinimalFooter />
+
+          {/* Global Floating Scroll Up/Down Controls (Fixed Bottom-Right) */}
+          <ScrollControls />
+
+          {/* Global Get a Quote Modal (Call, Email, SMS, WhatsApp) */}
+          <GetAQuoteModal />
         </div>
-
-        {/* Global Minimal Footer */}
-        <MinimalFooter />
-
-        {/* Global Floating Scroll Up/Down Controls (Fixed Bottom-Right) */}
-        <ScrollControls />
-      </div>
+      </QuoteModalProvider>
     </StoneThemeProvider>
   );
 }

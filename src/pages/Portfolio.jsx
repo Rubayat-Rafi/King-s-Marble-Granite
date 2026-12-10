@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GALLERY_IMAGES } from '../data/content';
 import { useStoneTheme } from '../context/StoneThemeContext';
+import { useQuoteModal } from '../context/quoteModalState';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
 
 export default function Portfolio() {
   const { activeStone } = useStoneTheme();
+  const { openQuoteModal } = useQuoteModal();
   const [activeCategory, setActiveCategory] = useState('All');
   const [visibleCount, setVisibleCount] = useState(18);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -68,7 +69,7 @@ export default function Portfolio() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#DDD8CF] max-w-2xl font-light leading-relaxed">
-              Explore King’s Marble &amp; Granite’s stone projects and behind-the-scenes work, organized by what each image shows.
+              Explore completed Marble, Granite, Quartz, and Quartzite installations crafted by King’s Marble &amp; Granite using stone sourced from all over the world.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-6 text-xs text-[#DDD8CF]/80">
@@ -268,20 +269,30 @@ export default function Portfolio() {
               <p className="font-light">
                 Crafted at Kings Marble &amp; Granite · 1848 Industrial Blvd, Harvey LA
               </p>
-              <div className="flex items-center gap-6">
+              <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                 <a
-                  href="tel:+15047237898"
+                  href="tel:+15043666680"
                   className="text-[var(--accent)] font-medium hover:text-white transition-colors uppercase tracking-wider"
                 >
-                  Direct: (504) 723-7898
+                  Office: (504) 366-6680
                 </a>
-                <Link
-                  to="/contact"
-                  onClick={() => setSelectedImage(null)}
-                  className="btn-primary-luxury !py-2 !px-4 text-xs"
+                <a
+                  href="tel:+15047237898"
+                  className="text-white/80 font-medium hover:text-[var(--accent)] transition-colors uppercase tracking-wider"
                 >
-                  Inquire About Similar Work →
-                </Link>
+                  Cell: (504) 723-7898
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const cat = selectedImage.category;
+                    setSelectedImage(null);
+                    openQuoteModal(cat);
+                  }}
+                  className="btn-primary-luxury !py-2 !px-4 text-xs cursor-pointer"
+                >
+                  Get a Quote →
+                </button>
               </div>
             </motion.div>
           </motion.div>
@@ -307,11 +318,15 @@ export default function Portfolio() {
             From seamless waterfall kitchen islands to 18-foot floor-to-ceiling fireplaces, our master stone fabricators bring generational precision to your residential or commercial project.
           </p>
           <div className="pt-4 flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="btn-primary-luxury">
-              Request Project Estimate
-            </Link>
-            <a href="tel:+15047237898" className="btn-outline-luxury">
-              Call Direct: (504) 723-7898
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="btn-primary-luxury cursor-pointer"
+            >
+              Get a Quote
+            </button>
+            <a href="tel:+15043666680" className="btn-outline-luxury">
+              Office: (504) 366-6680
             </a>
           </div>
         </motion.div>

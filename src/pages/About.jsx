@@ -3,16 +3,18 @@ import { Link } from 'react-router';
 import { motion } from 'framer-motion';
 import { MEDIA_ASSETS, formatImagePath } from '../data/content';
 import { useStoneTheme } from '../context/StoneThemeContext';
+import { useQuoteModal } from '../context/quoteModalState';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
 
 export default function About() {
   const { activeStone } = useStoneTheme();
+  const { openQuoteModal } = useQuoteModal();
   const workshopGallery = [
     { src: formatImagePath('slab-kings-carved-marble-crown-sculpture-01.webp'), alt: 'Hand-carved solid marble Kings crown sculpture' },
     { src: formatImagePath('slab-black-forest-4way-diamond-bookmatch-01.webp'), alt: '4-way diamond bookmatched granite slab' },
     { src: formatImagePath('slab-cristallo-backlit-amber-veins-01.webp'), alt: 'Backlit translucent Cristallo quartzite slab' },
     { src: formatImagePath('slab-patagonia-bookmatched-quartzite-01.webp'), alt: 'Bookmatched Patagonia quartzite slab reserve' },
-    { src: formatImagePath('atelier-kings-harvey-monument-sign-01.webp'), alt: 'King\'s Marble & Granite Harvey showroom' },
+    { src: formatImagePath('atelier-kings-harvey-yard-sign-02.webp'), alt: 'King\'s Marble & Granite Harvey showroom' },
     { src: formatImagePath('atelier-kings-marble-fleet-truck-01.webp'), alt: 'King\'s Marble & Granite installation fleet' },
   ];
 
@@ -46,9 +48,80 @@ export default function About() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#DDD8CF] max-w-2xl font-light leading-relaxed">
-              King&apos;s Marble &amp; Granite has been in business for 18 years. Founded in Harvey, Louisiana by Hussein &amp; Musa, we specialize in Marble, Granite, Quartz &amp; Quartzite — our work stands out above the rest.
+              With over 31 years of experience, King&apos;s Marble &amp; Granite was founded in Harvey, Louisiana by Hussein &amp; Musa. We specialize in Marble, Granite, Quartz &amp; Quartzite sourced from all over the world — crafting stonework that stands out above the rest.
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Co-Founders & Leadership Showcase (Musa at the top + Hussain slot) */}
+      <section className="py-16 sm:py-24 border-b border-[var(--line)] bg-[var(--bg)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10 space-y-2 text-left">
+            <span className="text-label text-xs text-[var(--accent)] tracking-[0.24em] font-medium block">
+              Co-Founders &amp; Leadership
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl font-light text-[var(--text)] leading-tight">
+              Meet the craftsmen behind King&apos;s.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="border border-[var(--line)] bg-[#0B0B0C] overflow-hidden shadow-xl group text-left"
+            >
+              <div className="aspect-[4/5] overflow-hidden bg-black">
+                <img
+                  src="/brazil/superdome-founder-solo.webp"
+                  alt="Musa — Co-Founder of King's Marble & Granite"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-6 space-y-1.5 border-t border-white/10">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[var(--accent)] font-medium block">
+                  Co-Founder &amp; Master Stone Curator
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl text-white font-light">
+                  Musa
+                </h3>
+                <p className="text-xs sm:text-sm text-[#DDD8CF]/85 font-light leading-relaxed">
+                  Personally oversees international slab sourcing and custom architectural stonework across Harvey and the Greater New Orleans region.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* TODO: Replace src & title with Hussain's solo photo once added to public/ */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="border border-[var(--line)] bg-[#0B0B0C] overflow-hidden shadow-xl group text-left"
+            >
+              <div className="aspect-[4/5] overflow-hidden bg-black">
+                <img
+                  src="/brazil/superdome-founders-column.webp"
+                  alt="Hussain & Musa — Co-Founders of King's Marble & Granite"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-6 space-y-1.5 border-t border-white/10">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[var(--accent)] font-medium block">
+                  Co-Founders · Harvey, Louisiana
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl text-white font-light">
+                  Hussain &amp; Musa
+                </h3>
+                <p className="text-xs sm:text-sm text-[#DDD8CF]/85 font-light leading-relaxed">
+                  Over 31 years of combined leadership, fabrication mastery, and hands-on stone selection from premier quarries all over the world.
+                </p>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -64,13 +137,13 @@ export default function About() {
               className="col-span-12 lg:col-span-6 space-y-6 text-left"
             >
               <span className="text-label text-xs text-[var(--accent)] tracking-[0.24em] font-medium block">
-                Direct Importers &amp; In-House Fabricators
+                Worldwide Sourcing &amp; In-House Fabrication
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-light text-[var(--text)] leading-tight">
-                We curate architectural permanence from the Earth&apos;s oldest geology.
+                Finest natural stone sourced from all over the world.
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-muted)] font-light leading-relaxed">
-                With 18 years in business, King’s Marble &amp; Granite was established by co-founders Hussein &amp; Musa to deliver precision craftsmanship across Marble, Granite, Quartz, and Quartzite without third-party subcontracting.
+                With over 31 years of experience, King’s Marble &amp; Granite was established by co-founders Hussein &amp; Musa to deliver precision craftsmanship across Marble, Granite, Quartz, and Quartzite — sourced from all over the world and crafted completely in-house without third-party subcontracting.
               </p>
               <p className="text-sm text-[var(--text-muted)] font-light leading-relaxed">
                 From kitchen islands and waterfall counters to bathroom vanities and fireplace surrounds, we carefully measure, cut, polish, and install every piece in-house so our work stands out above the rest.
@@ -78,18 +151,18 @@ export default function About() {
 
               <div className="pt-2">
                 <Link
-                  to="/brazil"
+                  to="/worldwide"
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--accent)] hover:text-white font-medium border-b border-[var(--accent)] pb-0.5 transition-colors"
                 >
-                  <span>Explore Direct Brazil Quarry Provenance &amp; Owner Sourcing</span>
+                  <span>Explore Our Worldwide Sourcing &amp; Provenance</span>
                   <span>→</span>
                 </Link>
               </div>
 
               <div className="pt-6 border-t border-[var(--line)] grid grid-cols-2 gap-8 text-left">
                 <div>
-                  <h4 className="font-display text-2xl text-[var(--text)]">18 Years</h4>
-                  <p className="text-xs text-[var(--text-muted)] mt-1 font-light">Established stone fabricators serving Harvey &amp; New Orleans.</p>
+                  <h4 className="font-display text-2xl text-[var(--text)]">Over 31 Years of Experience</h4>
+                  <p className="text-xs text-[var(--text-muted)] mt-1 font-light">Products sourced from all over the world, crafted in Harvey &amp; New Orleans.</p>
                 </div>
                 <div>
                   <h4 className="font-display text-2xl text-[var(--text)]">4 Specialties</h4>
@@ -180,14 +253,18 @@ export default function About() {
             Touch monolithic stone in person.
           </h2>
           <p className="text-sm text-[#DDD8CF] max-w-xl mx-auto font-light leading-relaxed">
-            Walk our Harvey indoor reserve and inspect full-size Calacatta, Taj Mahal, and Titanium Granite slabs under calibrated gallery illumination.
+            Walk our Harvey indoor slab reserve and inspect full-size Marble, Granite, Quartz, and Quartzite slabs sourced from all over the world.
           </p>
           <div className="pt-4 flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="btn-primary-luxury">
-              Book Studio Consultation
-            </Link>
-            <a href="tel:+15047237898" className="btn-outline-luxury !text-white !border-white/30">
-              (504) 723-7898
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="btn-primary-luxury cursor-pointer"
+            >
+              Get a Quote
+            </button>
+            <a href="tel:+15043666680" className="btn-outline-luxury !text-white !border-white/30">
+              Office: (504) 366-6680
             </a>
           </div>
         </motion.div>

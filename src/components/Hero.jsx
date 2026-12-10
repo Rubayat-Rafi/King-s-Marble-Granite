@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useStoneTheme } from '../context/StoneThemeContext';
+import { useQuoteModal } from '../context/quoteModalState';
 
 const HERO_VIDEOS = [
   { id: 'vid-1', src: '/Hero Videos/A_seamless_video_sweeping_across_be1576ab.mp4' },
@@ -11,6 +12,7 @@ const HERO_VIDEOS = [
 
 export default function Hero() {
   const { activeStone } = useStoneTheme();
+  const { openQuoteModal } = useQuoteModal();
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const videoRefs = useRef([]);
   const heroRef = useRef(null);
@@ -30,6 +32,7 @@ export default function Hero() {
     if (activeVid) {
       activeVid.currentTime = 0;
       activeVid.muted = true;
+      activeVid.volume = 0;
       const playPromise = activeVid.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {});
@@ -75,6 +78,10 @@ export default function Hero() {
               preload="auto"
               poster={activeStone.image}
               onEnded={() => handleVideoEnded(index)}
+              onVolumeChange={(e) => {
+                e.currentTarget.muted = true;
+                e.currentTarget.volume = 0;
+              }}
               className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
                 isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
@@ -119,7 +126,7 @@ export default function Hero() {
                 style={{ backgroundColor: activeStone.accent }}
               />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white/90 font-medium">
-                18 Years in Business · Harvey, Louisiana
+                Over 31 Years of Experience · Harvey, Louisiana
               </span>
             </div>
           </motion.div>
@@ -151,7 +158,7 @@ export default function Hero() {
             className="overflow-hidden w-full text-left"
           >
             <p className="text-sm sm:text-base md:text-lg text-[#DDD8CF]/90 max-w-xl font-light leading-relaxed drop-shadow-sm text-left">
-              King&apos;s Marble &amp; Granite has been in business for 18 years. We specialize in Marble, Granite, Quartz &amp; Quartzite — our work stands out above the rest.
+              With over 31 years of experience, King&apos;s Marble &amp; Granite specializes in Marble, Granite, Quartz &amp; Quartzite — sourcing natural stone from all over the world so our work stands out above the rest.
             </p>
           </motion.div>
 
@@ -162,10 +169,17 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden pt-3 w-full flex justify-start"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-start gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-start gap-4 sm:gap-5">
+              <button
+                type="button"
+                onClick={() => openQuoteModal()}
+                className="btn-primary-luxury text-xs sm:text-sm !py-3.5 !px-8 text-center cursor-pointer"
+              >
+                Get a Quote
+              </button>
               <Link
                 to="/materials"
-                className="btn-primary-luxury text-xs sm:text-sm !py-3.5 !px-8 text-center"
+                className="btn-outline-luxury text-xs sm:text-sm !py-3.5 !px-8 !text-white !border-white/30 text-center"
               >
                 Inspect current reserve
               </Link>

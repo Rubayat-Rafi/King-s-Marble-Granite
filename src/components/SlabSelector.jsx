@@ -1,10 +1,12 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStoneTheme, STONE_THEMES } from '../context/StoneThemeContext';
+import { useQuoteModal } from '../context/quoteModalState';
 import ImageWithSkeleton from './ImageWithSkeleton';
 
 export default function SlabSelector() {
   const { activeStone, setStoneById } = useStoneTheme();
+  const { openQuoteModal } = useQuoteModal();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -238,14 +240,15 @@ export default function SlabSelector() {
                   </p>
 
                   <div className="pt-2">
-                    <motion.a
+                    <motion.button
+                      type="button"
                       whileHover={{ scale: 1.015 }}
                       whileTap={{ scale: 0.985 }}
-                      href="/contact"
-                      className="btn-primary-luxury text-xs w-full text-center"
+                      onClick={() => openQuoteModal(activeStone.name)}
+                      className="btn-primary-luxury text-xs w-full text-center cursor-pointer"
                     >
-                      Request a quote for a similar project →
-                    </motion.a>
+                      Get a Quote for a Similar Project →
+                    </motion.button>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -336,7 +339,7 @@ export default function SlabSelector() {
               onClick={(e) => e.stopPropagation()}
             >
               <span>Click zoom button to inspect micro-fissures, quartz crystals, and continuous vein lines.</span>
-              <span className="text-[var(--accent)] font-medium">Call (504) 723-7898 to view this block in our Harvey slab yard.</span>
+              <span className="text-[var(--accent)] font-medium">Office: (504) 366-6680 · Cell: (504) 723-7898 — View this block in our Harvey slab yard.</span>
             </motion.div>
           </motion.div>
         )}
